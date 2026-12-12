@@ -52,7 +52,7 @@ with sync_playwright() as pw:
  assert p.locator('.row:visible').count()>0
  p.click('#clear')
  p.select_option('#status','code')
- assert p.locator('.row:visible').count()==14
+ assert p.locator('.row:visible').count()==105
  p.click('[data-solve="3"]')
  p.click('[data-save="3"]')
  p.reload()
@@ -63,7 +63,7 @@ with sync_playwright() as pw:
  p.goto(base+'/aptitude')
  p.locator('input[value="1"]').first.check()
  p.click('#quiz .btn')
- assert p.inner_text('#quiz h2')=='1 / 20 correct'
+ assert p.inner_text('#quiz h2')=='1 / 105 correct'
  p.click('[type=reset]')
  assert p.locator('fieldset p:visible').count()==0
  p.goto(base+'/mock-tests?role=sp-l3')
@@ -74,6 +74,54 @@ with sync_playwright() as pw:
  assert p.locator('textarea:visible').first.input_value()=='hello'
  p.click('.finish:visible')
  assert '1 / 4' in p.inner_text('output:visible')
+ p.goto(base+'/aptitude?role=se')
+ assert p.locator('fieldset:visible').count()==70
+ p.select_option('#subject','Mental ability')
+ assert p.locator('fieldset:visible').count()==8
+ p.locator('fieldset:visible input[value="1"]').first.check()
+ p.click('#quiz .btn')
+ assert p.inner_text('#quiz h2')=='1 / 8 correct'
+ p.click('#missed')
+ assert p.locator('fieldset:visible').count()==7
+ p.click('[type=reset]')
+ p.goto(base+'/course')
+ assert p.locator('.lessonlist input').count()==23
+ p.locator('.lessonlist input').first.check()
+ p.reload()
+ assert '1 / 23' in p.inner_text('#course-count')
+ p.screenshot(path='/tmp/course.png')
+ p.goto(base+'/written-practice')
+ p.click('#begin')
+ assert p.locator('fieldset').count()==30
+ p.fill('#essay','one two three')
+ assert '3 words' in p.inner_text('#words')
+ p.click('#untimed')
+ p.goto(base+'/interview?role=sp-l2')
+ p.select_option('#subject','System design')
+ assert p.locator('details:visible').count()==6
+ p.click('#pick')
+ assert p.locator('details:visible').count()==1
+ p.click('#reveal')
+ assert p.locator('details[open]').count()==1
+ p.click('#allq')
+ p.goto(base+'/mock-tests?role=dse-b')
+ p.click('.start:visible')
+ assert p.locator('textarea:visible').count()==4
+ p.click('.finish:visible')
+ assert p.locator('textarea:disabled:visible').count()==4
+ p.goto(base+'/')
+ p.select_option('#roleFilter','SP L3')
+ assert p.locator('#questionGrid>div').count()>15
+ p.locator('#overview button').first.click()
+ p.select_option('#quizieCategorySelect','Mental ability')
+ assert 'of 8' in p.inner_text('#quizieModal')
+ p.locator('.quizie-opt-btn').first.click()
+ assert p.locator('#quizieExplanationBox').is_visible()
+ p.click('#quizieModal button[onclick="closeQuizieModal()"]')
+ p.click('#overview button[onclick="openFlashcardsModal()"]')
+ p.select_option('#flashcardTopicSelect','HR')
+ assert 'of 7' in p.inner_text('#flashcardProgress')
+ p.click('#flashcardElement')
  p.goto(base+'/portal',wait_until='commit')
  assert not errors,errors
  print(len(urls),'pages passed')

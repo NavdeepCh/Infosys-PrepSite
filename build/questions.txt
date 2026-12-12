@@ -1,0 +1,85 @@
+Quantitative aptitude|A laptop sells for ₹27,000 after a 10% discount. Marked price?|₹30,000|₹29,700|₹24,300|The selling price is 90% of the mark. Divide 27,000 by 0.9.
+Quantitative aptitude|Red to blue counters are 3 to 5. Add 6 red to make counts equal. Original total?|24|16|32|Two ratio units equal six, so each unit is three. Eight units make 24.
+Quantitative aptitude|A train 180 m long passes a pole in 12 seconds. Speed in km/h?|54|15|45|180/12 = 15 m/s. Multiply by 3.6 for km/h.
+Quantitative aptitude|A boat goes 24 km downstream in 2 hours and returns in 3. Speed in still water?|10 km/h|9.6 km/h|2 km/h|The two rates are 12 and 8. Half the sum cancels the current.
+Quantitative aptitude|₹5,000 grows at 10% per year compounded annually. Interest after two years?|₹1,050|₹1,000|₹1,100|The balance is 5000 × 1.1² = 6050. Subtract the principal.
+Quantitative aptitude|How many three-digit numbers use 0, 1, 2, 3 with no repeats?|18|24|12|Three nonzero first choices, then three remaining digits and then two.
+Quantitative aptitude|What is the least positive integer divisible by 12, 15 and 18?|180|90|360|Take the highest powers of each prime, 4 × 9 × 5.
+Quantitative aptitude|How much water must be added to 20 L of 30% juice to make 20% juice?|10 L|6 L|5 L|The six litres of pure juice must be 20% of a new 30 L total.
+Quantitative aptitude|Two fair dice are rolled. Chance the sum is 8?|5/36|1/6|1/9|First die may be 2 through 6. Each has exactly one compatible second die.
+Quantitative aptitude|Passes rose from 72 out of 120 to 84 out of 140. Change in pass rate?|0 percentage points|10 percentage points|12 percentage points|Both ratios equal 60%. Compare rates instead of counts.
+Quantitative aptitude|A shop earns 25% on cost when selling for ₹750. Cost?|₹600|₹562.50|₹625|Selling price is 1.25 times cost.
+Quantitative aptitude|Smallest positive n leaving remainder 2 on division by 5 and 3 on division by 7?|17|12|22|Try 2, 7, 12, 17. The first with remainder 3 modulo 7 is 17.
+Reasoning|Only registered students can enter. Ravi entered. What follows?|Ravi registered|All registered students entered|Ravi did not register|Registration is a necessary condition for entry.
+Reasoning|A finishes before B. C finishes after B but before D. Who is third among these four?|C|B|D|The constraints give A, B, C, D in order.
+Reasoning|A person walks 6 km west, then 8 km north. Straight-line distance?|10 km|14 km|2 km|The perpendicular legs give a hypotenuse of √(36+64).
+Reasoning|R is 12th from the front and 19th from the back. Queue length?|30|31|32|Add the positions and subtract one because R occurs in both counts.
+Reasoning|Some cats sleep. No sleeping animal hunts. What must follow?|Some cats do not hunt|No cat hunts|Some cats hunt|The sleeping cats cannot hunt. We know nothing about the rest.
+Reasoning|Three people each shake hands once with every other person. How many handshakes?|3|6|9|Count unordered pairs AB, AC and BC.
+Reasoning|Which fact alone gives x for positive integers x and y? I. x+y=8. II. xy=16.|Both together only|I alone|II alone|Together they force x=y=4. Neither alone forces a unique ordered pair.
+Reasoning|A says B lies. B says both of us lie. Each always lies or always tells the truth. Who tells the truth?|A only|B only|Neither|B cannot truthfully call B a liar. B lies, making A truthful.
+Reasoning|A meeting is on Wednesday. What day is 100 days later?|Friday|Thursday|Sunday|100 leaves remainder two when divided by seven.
+Reasoning|The server is down only if power fails. Power failed. Is the server down?|Cannot determine|Definitely yes|Definitely no|The statement allows a working backup supply. The converse does not follow.
+Mental ability|Each step multiplies by two then adds one. Continue 2, 5, 11, 23.|47|45|46|23 × 2 + 1 = 47.
+Mental ability|Advance letters by 2, 3, 4, then 5 places. Continue A, C, F, J.|O|N|P|J is the tenth letter. Fifteen is O.
+Mental ability|Shift each letter forward by one, wrapping Z to A. Encode ZAP.|ABQ|AAQ|YZO|Z wraps to A, A becomes B and P becomes Q.
+Mental ability|A cube painted on all sides is cut into 27 equal cubes. Exactly two painted faces?|12|8|6|Each of twelve edges contributes one middle cube. Corners have three painted faces.
+Mental ability|A clock reads 3:30. Smaller angle between hands?|75°|90°|105°|Minute hand is at 180°, hour hand at 105°.
+Mental ability|Reverse the order of digits, then add one to each digit modulo 10. Transform 390.|104|401|049|Reverse to 093 and transform each position independently.
+Mental ability|Count overlapping occurrences of ABA in ABABABA.|3|2|4|They start at zero-based positions 0, 2 and 4.
+Mental ability|A square rotates 90° clockwise. Where does the top-left corner go?|Top right|Bottom left|Bottom right|The top edge moves to the right edge. Its left end moves to the top.
+Verbal|Complete the sentence. Neither the students nor the mentor ___ late.|was|were|are|With neither…nor, agreement here follows the nearer singular noun mentor.
+Verbal|Choose the correct phrase. We look forward to ___ you.|meeting|meet|met|Here to is a preposition followed by a gerund.
+Verbal|Choose a parallel list.|Designing, coding and testing|Designing, to code and testing|Design, coding and tested|The three activities use the same grammatical form.
+Verbal|The prototype is viable. What does viable mean here?|Feasible|Obsolete|Expensive|A viable plan has a realistic chance of working.
+Verbal|Choose a contrast. The patch reduced latency, ___ it increased memory use.|but|because|therefore|The second clause introduces a drawback.
+Verbal|Read this report. Requests doubled after caching, while total CPU time stayed constant. Average CPU time per request did what?|Halved|Doubled|Stayed constant|Divide the same total by twice the number of requests.
+Verbal|The survey covered only volunteers. Which claim is supported?|Results describe respondents|Results represent every resident|Volunteers always disagree|Volunteer selection can bias a sample. Generalization needs extra evidence.
+Verbal|Choose the active sentence.|The team fixed the defect.|The defect was fixed by the team.|The defect was being fixed.|The acting subject performs the verb in the first construction.
+Verbal|Arrange a debugging report. A verified the fix. B reproduced the error. C changed the faulty line.|B C A|A B C|C A B|First establish the failure, then fix, then verify.
+Verbal|Which word completes the sentence? The new policy will ___ attendance.|affect|effected|effective|Affect is a verb meaning influence. A modal takes a base verb.
+Pseudocode|x=8. Repeat twice in sequence, x=x/2 then x=x+1. Use integer division. Final x?|3|4|5|8 becomes 5. The second division rounds 2.5 down to 2 before adding 1.
+Pseudocode|Count executions. For i from 1 through 4, repeat the body i times.|10|16|6|Add 1+2+3+4.
+Pseudocode|p=1. While p is below 10, replace p with 3p. Final p?|27|9|12|The condition is checked before updates at 1, 3 and 9.
+Pseudocode|f(0)=1 and f(n)=n+f(n−1). Find f(4).|11|10|24|Unroll 4+3+2+1+1.
+Pseudocode|Start with x=0. For i from 1 through 5 skip i=3 and otherwise add i. Final x?|12|3|15|Continue skips one iteration, leaving 1+2+4+5.
+Pseudocode|In a zero-based array A=[2,0,1], evaluate A[A[0]].|1|2|0|A[0] is 2. Index 2 stores 1.
+Pseudocode|x=19, y=6. While y is nonzero set (x,y) simultaneously to (y,x mod y). Final x?|1|6|0|Pairs become (6,1) then (1,0). This is Euclid’s algorithm.
+Pseudocode|Push 1, push 2, pop, push 3. Which value is on top?|3|1|2|A stack removes 2 first, then 3 becomes the newest element.
+Pseudocode|Set a=2,b=5. Execute a=b followed by b=a. Result?|5 and 5|5 and 2|2 and 2|The first assignment loses the original 2. The second reads the new a.
+Pseudocode|s=0. For i from 1 through 6 break before adding when i² exceeds 10. What is s after adding each allowed i?|6|10|3|1, 2 and 3 pass. At 4 the loop ends before addition.
+Programming|In Python, what does list(range(1,6,2)) produce?|[1,3,5]|[1,2,3,4,5]|[1,3,5,7]|Start at 1, step by 2 and stop before 6.
+Programming|In Java, int a=7, b=2. What is a/b?|3|3.5|4|Both operands are integers, so division truncates toward zero.
+Programming|In Python, a=[1], b=a, b.append(2). What is a?|[1,2]|[1]|[2]|The two names refer to the same mutable list.
+Programming|In C, int a[]={4,9,7}. What is *(a+1)?|9|4|7|Adding one advances by one element, and dereferencing reads it.
+Programming|In Java, which check compares the content of non-null strings a and b?|a.equals(b)|a == b|a = b|equals compares characters. The equality operator checks reference identity.
+Programming|What is 12 bitwise AND 10?|8|14|6|1100 AND 1010 leaves only 1000.
+Programming|In Python, which expression copies the outer list a?|a[:]|a is a|a.append(0)|A full slice creates a shallow copy. Nested objects may still be shared.
+Programming|With short-circuit AND, does false AND expensive() call the function?|No|Always|Only on even inputs|The first operand already fixes the result.
+DSA|Which structure supports oldest-first removal?|Queue|Stack|Max heap|FIFO returns the earliest remaining entry.
+DSA|An undirected connected tree has 15 nodes. How many edges?|14|15|16|Every node except the root contributes one parent edge.
+DSA|Which graph can have a topological ordering?|Directed acyclic graph|Directed cycle|Graph containing a self-loop|A directed cycle would force an item to precede itself.
+DSA|A sorted array has 1024 values. Maximum ordinary binary-search probes for a successful lookup?|11|10|512|Ten complete decision levels hold 1023 keys. One more level is needed.
+DSA|When two sorted lists of lengths m and n are merged, worst-case key comparisons for positive m,n?|m+n−1|mn|m+n+1|Each comparison emits one key until a list empties, leaving at least one key.
+DSA|Which technique finds minimum costs with nonnegative weighted edges from one source?|Dijkstra|Ordinary BFS on every graph|Inorder traversal|Extracting the least tentative distance is safe under nonnegative costs.
+DSA|Which prefix sum gives inclusive range [l,r] when P[i] sums the first i elements?|P[r+1]−P[l]|P[r]−P[l]|P[r+1]−P[l+1]|Subtract precisely the elements preceding index l.
+DSA|What does memoization avoid?|Recomputing identical states|All recursion|All memory use|A cache trades memory for repeated work.
+DSA|What is the root of a nonempty min-heap?|A minimum value|The median|The last inserted value|Each parent is no larger than its children, so the root is globally minimal.
+DSA|Which traversal of a BST with distinct keys returns increasing order?|Inorder|Preorder|Level order|The left subtree is smaller and the right subtree larger.
+DSA|A subarray may include negatives. Which method counts subarrays with sum K in expected linear time?|Prefix frequency map|Always shrink when sum exceeds K|Sort the input first|At prefix p each earlier prefix p−K completes one interval. Seed frequency zero with one.
+DSA|How many subsets does a set of 8 items have?|256|64|128|Each of eight items has two independent choices, including or excluding it.
+SQL|COUNT(column) ignores which entries?|NULL values|Zeroes|Duplicate values|COUNT(*) includes rows even when a particular column is NULL.
+SQL|Which join retains unmatched left rows?|LEFT JOIN|INNER JOIN|CROSS JOIN with an empty table|Missing right columns are represented with NULL.
+SQL|Scores are 90,90,80 descending. DENSE_RANK of 80?|2|3|1|Dense ranking counts distinct higher scores plus one.
+SQL|Which SQL condition finds missing values?|IS NULL|= NULL|!= NULL|Equality to NULL evaluates to unknown.
+SQL|What enforces that each order references an existing customer when customer_id is required?|Foreign key with NOT NULL|An index alone|A view|The foreign key enforces a matching parent and NOT NULL forbids absence.
+Java|Which keyword lets a class adopt an interface?|implements|extends only|import|The class promises to satisfy the interface contract.
+Java|Which feature permits the same method name with different parameters?|Overloading|Encapsulation|Serialization|Different parameter lists allow compile-time method selection.
+Java|A final reference points to a mutable list. What is forbidden?|Reassigning the reference|Adding an element|Reading the list|Final constrains the reference assignment, not the object’s internal state.
+Java|Which structure stores unique Java elements by hashing?|HashSet|ArrayList|ArrayDeque|HashSet tests equality within hash-based lookup.
+Operating systems|Which scheduling policy rotates ready processes using a time quantum?|Round robin|FCFS|Nonpreemptive shortest job first|An unfinished process returns to the end of the ready queue.
+Operating systems|What happens on a reference to a valid virtual page absent from RAM?|Page fault|Always a segmentation violation|Compilation failure|The OS handles the fault and may load the page before retrying.
+Operating systems|What primitive can protect a shared critical section?|Mutex|DNS|Compiler macro alone|Only one thread at a time can hold the same mutex.
+Networks|Which service resolves hostnames to IP addresses?|DNS|SMTP|SSH|DNS A and AAAA records provide IPv4 and IPv6 addresses.
+Networks|What does HTTP status 404 normally indicate?|Resource not found|Server success|Permanent redirect|The server did not find a representation or is unwilling to disclose one.
+Networks|Which transport exposes datagrams without built-in reliable delivery?|UDP|TCP|HTTP/2 over TCP|UDP preserves datagram boundaries but applications handle any required retries.

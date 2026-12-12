@@ -122,3 +122,27 @@ article,fieldset,.card,.rows,details{box-shadow:0 1px 2px #0f172a0c}
 footer{background:#0f172a;color:#cbd5e1}footer a{color:#93c5fd}
 html{scroll-padding-top:120px}.clock{top:108px}
 @media(max-width:400px){.brand{font-size:17px;padding:5px 7px}.profile{font-size:12px;padding:9px}}
+.lessonlist,.extra{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));margin:18px 0}
+.lessonlist>div,.extra a{background:white;border:1px solid var(--line);border-radius:12px;padding:15px;display:flex;align-items:center;gap:10px}
+.lessonlist a,.extra a{text-decoration:none;font-size:15px}
+.lessonlist b{display:block;color:var(--ink)}
+.lessonlist div:has(:checked){background:#eff6ff;border-color:#93c5fd}
+.lessonlist>div:hover,.extra a:hover{border-color:#2563eb}
+.lessonlist input{width:18px;height:18px}
+.lab pre{max-height:560px;min-height:0;overflow:auto}
+.lab textarea{min-height:230px;font:16px/1.6 monospace;tab-size:4;color:#f1f5f9;background:#0f172a}
+.lab .result{white-space:pre-wrap;overflow-wrap:anywhere}
+.lab ul{padding-left:22px;overflow-wrap:anywhere}
+.lab .actions{margin-top:6px}
+.lab details{padding:14px}
+.lab p,.lab li{font-size:15px}
+.quizbar{display:flex;align-items:center;gap:10px;position:sticky;top:65px;z-index:2;background:#f8fafc;padding:10px 0;flex-wrap:wrap}
+#quiz button:disabled,.run:disabled{opacity:.65;cursor:default}
+#quiz fieldset label:has(input:checked){font-weight:700}
+#quiz .wrong label:has(input:checked){text-decoration:line-through}
+#quiz fieldset p{border-top:1px solid currentColor;padding-top:10px;color:#172554}
+#quiz h2{scroll-margin-top:15px}
+#answered{font-size:13px}
+#available{font-size:14px}
+@media(max-width:980px){.quizbar{top:100px}.lab .actions{gap:8px}.quizbar button{font-size:13px;padding:9px}.lab ul{font-size:13px}.lab pre{font-size:13px}.clock{position:static}}
+.path-progress{padding:18px 22px;border:1px solid #bfdbfe;border-radius:14px;background:#eff6ff}.path-progress p{font-size:14px;margin:0}.path-progress progress{display:block;margin:8px 0;height:10px}

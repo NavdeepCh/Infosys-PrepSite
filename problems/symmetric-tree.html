@@ -1,9 +1,39 @@
 <!doctype html><html lang="en-IN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Symmetric Tree – Infosys practice | InfyTrack</title><meta name="description" content="Check whether a binary tree is a mirror image of itself. Review the approach and complexity for SE, DSE practice."><link rel="canonical" href="https://infytrack.vercel.app/problems/symmetric-tree">
-<meta property="og:title" content="Symmetric Tree – Infosys practice | InfyTrack"><meta property="og:description" content="Check whether a binary tree is a mirror image of itself. Review the approach and complexity for SE, DSE practice."><meta property="og:url" content="https://infytrack.vercel.app/problems/symmetric-tree"><meta property="og:type" content="website"><meta property="og:image" content="https://infytrack.vercel.app/cover.png"><meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="/mark.svg"><link rel="stylesheet" href="/site.css"><script defer src="/site.js"></script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Symmetric Tree \u2013 Infosys practice", "url": "https://infytrack.vercel.app/problems/symmetric-tree", "description": "Check whether a binary tree is a mirror image of itself. Review the approach and complexity for SE, DSE practice.", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "InfyTrack", "url": "https://infytrack.vercel.app/"}}</script></head>
-<body><a class="skip" href="#main">Skip to content</a><header><div class="wrap bar"><a class="brand" href="/"><img src="/mark.svg" width="28" height="28" alt=""><span>Infy<span style="color:#2563eb">Track</span></span></a><nav><a href="/" class="">Home</a><a href="/coding-problems" class="">Problems</a><a href="/mock-tests" class="">Mock tests</a><a href="/aptitude" class="">Quiz</a><a href="/interview" class="">Interview</a><a href="/guide" class="">Guide</a></nav><a class="profile" href="/portal">Student portal →</a></div></header>
-<main id="main" class="wrap"><div class="intro"><small><a href="/coding-problems">Problems</a> / Easy / Trees &amp; Graphs</small><h1>Symmetric Tree</h1><p>Check whether a binary tree is a mirror image of itself.</p></div><div class="actions"><a class="btn" href="https://leetcode.com/problems/symmetric-tree/">Practice on LeetCode <span aria-hidden="true">→</span></a><button data-solve="29">Mark solved</button><button data-save="29">Bookmark</button></div><article><small>Exercise 29 / 105</small><h2>Plan your solution</h2>
-<p>Write your approach or code here. Check it by hand or in your IDE. Notes save on this device.</p><textarea data-note="29" aria-label="Solution notes" spellcheck="false" placeholder="Start with a small input…"></textarea>
-<details><summary>Hint and complexity</summary><p>Recursive DFS comparing left subtree with right subtree.</p><b>Time O(N) · Space O(H)</b></details><h2>Example</h2><p>[1,2,2,3,4,4,3] in level order → true. Compare outer children with each other first.</p></article>
-<p>Suggested paths &nbsp; <a href="/infosys-se-preparation">SE</a> · <a href="/infosys-dse-preparation">DSE</a></p><a class="plain" href="/problems/maximum-depth-of-binary-tree">Next problem <span aria-hidden="true">→</span></a></main><footer><div class="wrap"><b>InfyTrack</b> · Independent student resource. Unaffiliated with Infosys.<br>Practice progress and notes stay in this browser. <a href="/portal">Existing cloud profiles</a> are separate. <a href="/guide">Sources &amp; scope</a></div></footer></body></html>
+<title>Symmetric Tree – Infosys practice | InfyTrack</title><meta name="description" content="Symmetric Tree with a worked Python solution, sample tests, complexity and an interactive editor for Infosys SE, DSE practice."><link rel="canonical" href="https://infytrack.vercel.app/problems/symmetric-tree">
+<meta property="og:title" content="Symmetric Tree – Infosys practice | InfyTrack"><meta property="og:description" content="Symmetric Tree with a worked Python solution, sample tests, complexity and an interactive editor for Infosys SE, DSE practice."><meta property="og:url" content="https://infytrack.vercel.app/problems/symmetric-tree"><meta property="og:type" content="website"><meta property="og:image" content="https://infytrack.vercel.app/cover.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/mark.svg"><link rel="stylesheet" href="/site.css"><script defer src="/site.js"></script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Symmetric Tree \u2013 Infosys practice", "url": "https://infytrack.vercel.app/problems/symmetric-tree", "description": "Symmetric Tree with a worked Python solution, sample tests, complexity and an interactive editor for Infosys SE, DSE practice.", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "InfyTrack", "url": "https://infytrack.vercel.app/"}}</script></head>
+<body><a class="skip" href="#main">Skip to content</a><header><div class="wrap bar"><a class="brand" href="/"><img src="/mark.svg" width="28" height="28" alt=""><span>Infy<span style="color:#2563eb">Track</span></span></a><nav><a href="/" class="">Home</a><a href="/course" class="">Course</a><a href="/coding-problems" class="">Problems</a><a href="/mock-tests" class="">Mock tests</a><a href="/aptitude" class="">Quiz</a><a href="/interview" class="">Interview</a><a href="/guide" class="">Guide</a></nav><a class="profile" href="/portal">Student portal →</a></div></header>
+<main id="main" class="wrap"><div class="intro"><small><a href="/coding-problems">Problems</a> / Easy / Trees &amp; Graphs</small><h1>Symmetric Tree</h1><p>Check whether a binary tree is a mirror image of itself.</p></div><div class="actions"><button data-solve="29">Mark solved</button><button data-save="29">Bookmark</button><a href="/course">Study lessons</a></div><article><small>Exercise 29 / 105</small><div class="lab" data-cases="[(([1, 2, 2, None, 3, 3],), True), (([1, 2, 2, None, 3, None, 3],), False), (([],), True)]"><h3>Example</h3><p>[1,2,2,3,4,4,3] in level order → true. Compare outer children with each other first. Tree inputs use level order with None for absent children. Only real nodes receive children. </p><h3>Sample checks</h3><ul><li><code>solve([1, 2, 2, None, 3, 3],) → True</code></li><li><code>solve([1, 2, 2, None, 3, None, 3],) → False</code></li><li><code>solve([],) → True</code></li></ul>
+<label for="code29">Python workspace · Return a value from solve</label><textarea id="code29" data-note="29" data-template="def solve(a):" aria-label="Python solution 29" spellcheck="false" autocapitalize="off" placeholder="def solve(a):&#10;    # Your code"></textarea>
+<div class="actions"><button type="button" class="stub">Insert signature</button><button type="button" class="btn run">Run sample checks</button><button type="button" class="stop" hidden>Stop</button></div><p>Draft saved on this device. Python loads on first run (about 13 MB). Samples check outputs only. Review complexity and edge cases separately.</p><pre class="result" role="status" hidden></pre><details><summary>Hint and complexity</summary><p>Recursive DFS comparing left subtree with right subtree.</p><b>Time O(N) · Space O(H)</b><p>Bounds describe the core algorithm, excluding input conversion and returned output unless indicated. Hash lookups assume average cost. Cache, stack and trie costs are per operation.</p></details>
+<details><summary>Worked Python solution</summary><p>Mirror pairs must both be absent or have equal values. Cross the left and right children at every recursive call.</p><pre class="reference">from collections import deque
+
+class Node:
+    def __init__(self, v):
+        self.v = v
+        self.left = self.right = None
+
+def tree(a):
+    if not a or a[0] is None:
+        return None
+    root = Node(a[0])
+    q, it = deque([root]), iter(a[1:])
+    while q:
+        node = q.popleft()
+        for side in (&#x27;left&#x27;,&#x27;right&#x27;):
+            v = next(it, None)
+            if v is not None:
+                child = Node(v)
+                setattr(node, side, child)
+                q.append(child)
+    return root
+
+def solve(a):
+    def mirror(x, y):
+        if not x or not y:
+            return x is y
+        return (x.v == y.v and mirror(x.left,y.right)
+                and mirror(x.right,y.left))
+    root = tree(a)
+    return mirror(root, root)</pre><button type="button" class="use">Try reference code</button></details></div></article>
+<p>Suggested paths &nbsp; <a href="/infosys-se-preparation">SE</a> · <a href="/infosys-dse-preparation">DSE</a></p><a class="plain" href="/problems/maximum-depth-of-binary-tree">Next problem <span aria-hidden="true">→</span></a></main><footer><div class="wrap"><b>InfyTrack</b> · Independent student resource. Unaffiliated with Infosys.<br>Study progress and notes stay in this browser. <a href="/portal">Existing cloud profiles</a> are separate. <a href="/guide">Sources &amp; scope</a></div></footer></body></html>
