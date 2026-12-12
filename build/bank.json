@@ -1,0 +1,1912 @@
+[
+  {
+    "id": 1,
+    "title": "Reverse an Array",
+    "difficulty": "Easy",
+    "roles": [
+      "SE",
+      "DSE"
+    ],
+    "topic": "Arrays & Hashing",
+    "history": "Independent practice exercise",
+    "desc": "Given an array A of N integers, reverse the elements in-place without utilizing auxiliary array allocations.",
+    "approach": "Maintain two pointer variables initialized at index 0 and N - 1. Iteratively swap values.",
+    "time": "O(N)",
+    "space": "O(1)",
+    "leetcode": "https://www.geeksforgeeks.org/problems/reverse-an-array/1",
+    "lcName": "GeeksforGeeks: Reverse an Array",
+    "platform": "GeeksforGeeks"
+  },
+  {
+    "id": 2,
+    "title": "Check Palindrome String",
+    "difficulty": "Easy",
+    "roles": [
+      "SE",
+      "DSE",
+      "SP"
+    ],
+    "topic": "Strings & Text Processing",
+    "history": "Independent practice exercise",
+    "desc": "Ignore punctuation, spaces and case. Is the remaining alphanumeric string a palindrome?",
+    "approach": "Two-pointer inward scan comparing corresponding characters for equality.",
+    "time": "O(N)",
+    "space": "O(1)",
+    "leetcode": "https://leetcode.com/problems/valid-palindrome/",
+    "lcName": "LeetCode 125: Valid Palindrome",
+    "platform": "LeetCode",
+    "example": "A man, a plan, a canal: Panama → true. Skip spaces and punctuation before comparing."
+  },
+  {
+    "id": 3,
+    "title": "Second Largest Element in an Array",
+    "difficulty": "Easy",
+    "roles": [
+      "SE",
+      "DSE"
+    ],
+    "topic": "Arrays & Hashing",
+    "history": "Independent practice exercise",
+    "desc": "Identify the second largest distinct integer in an unsorted array of size N.",
+    "approach": "Single-pass linear scan maintaining two scalar variables tracking primary and secondary maxima.",
+    "time": "O(N)",
+    "space": "O(1)",
+    "leetcode": "https://www.geeksforgeeks.org/problems/second-largest3735/1",
+    "lcName": "GeeksforGeeks: Second Largest",
+    "platform": "GeeksforGeeks"
+  },
+  {
+    "id": 4,
+    "title": "Count Vowels and Consonants",
+    "difficulty": "Easy",
+    "roles": [
+      "SE"
+    ],
+    "topic": "Strings & Text Processing",
+    "history": "Independent practice exercise",
+    "desc": "Count English vowels and consonants separately, ignoring case and punctuation. Hi! gives 1 and 1.",
+    "approach": "Skip nonletters. For each remaining letter test membership in aeiou after lowercasing.",
+    "time": "O(n)",
+    "space": "O(1)",
+    "leetcode": "",
+    "lcName": "InfyTrack exercise",
+    "platform": "InfyTrack"
+  },
+  {
+    "id": 5,
+    "title": "Find the Missing Number (0 to N)",
+    "difficulty": "Easy",
+    "roles": [
+      "SE",
+      "DSE"
+    ],
+    "topic": "Math & Number Theory",
+    "history": "Independent practice exercise",
+    "desc": "An array holds n distinct values in [0,n]. Find the absent one. [3,0,1] gives 2.",
+    "approach": "Subtract the sum from n(n+1)/2 using wide integers.",
+    "time": "O(n)",
+    "space": "O(1)",
+    "leetcode": "https://leetcode.com/problems/missing-number/",
+    "lcName": "LeetCode 268",
+    "platform": "LeetCode"
+  },
+  {
+    "id": 6,
+    "title": "Check if a Number is Prime",
+    "difficulty": "Easy",
+    "roles": [
+      "SE",
+      "DSE"
+    ],
+    "topic": "Math & Number Theory",
+    "history": "Independent practice exercise",
+    "desc": "Given integer N >= 2, return whether N is prime.",
+    "approach": "Check divisibility up to sqrt(N).",
+    "time": "O(sqrt(N))",
+    "space": "O(1)",
+    "leetcode": "https://www.geeksforgeeks.org/problems/prime-number2314/1",
+    "lcName": "GeeksforGeeks: Prime Number",
+    "platform": "GeeksforGeeks",
+    "example": "49 → false. Check the square root itself since 7 × 7 = 49."
+  },
+  {
+    "id": 7,
+    "title": "Print Fibonacci Series up to N Terms",
+    "difficulty": "Easy",
+    "roles": [
+      "SE"
+    ],
+    "topic": "Math & Number Theory",
+    "history": "Independent practice exercise",
+    "desc": "Print n terms starting at 0, 1. For n=5 print 0 1 1 2 3.",
+    "approach": "Start with a=0 and b=1. Emit a before updating the pair to b and a+b. Use wide enough numbers.",
+    "time": "O(n)",
+    "space": "O(1)",
+    "leetcode": "",
+    "lcName": "InfyTrack exercise",
+    "platform": "InfyTrack"
+  },
+  {
+    "id": 8,
+    "title": "Binary Search in a Sorted Array",
+    "difficulty": "Easy",
+    "roles": [
+      "SE",
+      "DSE"
+    ],
+    "topic": "Greedy & Searching",
+    "history": "Independent practice exercise",
+    "desc": "Locate target value T within sorted array A.",
+    "approach": "Divide-and-conquer bisection updating search bounds using midpoint calculation.",
+    "time": "O(log N)",
+    "space": "O(1)",
+    "leetcode": "https://leetcode.com/problems/binary-search/",
+    "lcName": "LeetCode 704: Binary Search",
+    "platform": "LeetCode"
+  },
+  {
+    "id": 9,
+    "title": "Reverse a Singly Linked List",
+    "difficulty": "Easy",
+    "roles": [
+      "SE",
+      "DSE"
+    ],
+    "topic": "Two Pointers & Sliding Window",
+    "history": "Independent practice exercise",
+    "desc": "Given head of a singly linked list, reverse node pointers in-place.",
+    "approach": "Iterative pointer modification using three pointers (prev, curr, next).",
+    "time": "O(N)",
+    "space": "O(1)",
+    "leetcode": "https://leetcode.com/problems/reverse-linked-list/",
+    "lcName": "LeetCode 206: Reverse Linked List",
+    "platform": "LeetCode",
+    "example": "2 → 5 → 7 becomes 7 → 5 → 2. Return the new head and terminate the old head with null."
+  },
+  {
+    "id": 10,
+    "title": "Check if Two Strings are Anagrams",
+    "difficulty": "Easy",
+    "roles": [
+      "SE",
+      "DSE"
+    ],
+    "topic": "Strings & Text Processing",
+    "history": "Independent practice exercise",
+    "desc": "Given two lowercase English words, determine whether one is a rearrangement of the other.",
+    "approach": "Populate a 26-element integer frequency array.",
+    "time": "O(N)",
+    "space": "O(1)",
+    "leetcode": "https://leetcode.com/problems/valid-anagram/",
+    "lcName": "LeetCode 242: Valid Anagram",
+    "platform": "LeetCode",
+    "example": "listen and silent → true. aab and abb → false because multiplicities differ."
+  },
+  {
+    "id": 11,
+    "title": "Find All Duplicates in an Array",
+    "difficulty": "Easy",
+    "roles": [
+      "SE",
+      "DSE"
+    ],
+    "topic": "Arrays & Hashing",
+    "history": "Independent practice exercise",
+    "desc": "Each integer in an array of length n lies in [1,n] and appears once or twice. Return the values appearing twice.",
+    "approach": "Use elements as indices, negating target element value.",
+    "time": "O(N)",
+    "space": "O(1)",
+    "leetcode": "https://leetcode.com/problems/find-all-duplicates-in-an-array/",
+    "lcName": "LeetCode 442: Find All Duplicates",
+    "platform": "LeetCode",
+    "example": "[4,3,2,7,8,2,3,1] → [2,3] in either order. You may modify the array."
+  },
+  {
+    "id": 12,
+    "title": "Rotate Array by K Steps",
+    "difficulty": "Easy",
+    "roles": [
+      "SE",
+      "DSE"
+    ],
+    "topic": "Arrays & Hashing",
+    "history": "Independent practice exercise",
+    "desc": "Rotate an array of N integers to the right by K positions.",
+    "approach": "Normalize K = K % N. Reverse full array, then first K, then remaining elements.",
+    "time": "O(N)",
+    "space": "O(1)",
+    "leetcode": "https://leetcode.com/problems/rotate-array/",
+    "lcName": "LeetCode 189: Rotate Array",
+    "platform": "LeetCode",
+    "example": "[1,2,3,4,5] with k=7 → [4,5,1,2,3]. Two full rotations would also restore the starting order."
+  },
+  {
+    "id": 13,
+    "title": "Matrix Diagonal Sum",
+    "difficulty": "Easy",
+    "roles": [
+      "SE",
+      "DSE"
+    ],
+    "topic": "Arrays & Hashing",
+    "history": "Independent practice exercise",
+    "desc": "Compute combined sum of primary and secondary diagonals of an N x N matrix.",
+    "approach": "Iterate i from 0 to N-1, adding A[i][i] and A[i][N-1-i]. For odd n subtract the center once.",
+    "time": "O(N)",
+    "space": "O(1)",
+    "leetcode": "https://leetcode.com/problems/matrix-diagonal-sum/",
+    "lcName": "LeetCode 1572: Matrix Diagonal Sum",
+    "platform": "LeetCode",
+    "example": "[[1,2,3],[4,5,6],[7,8,9]] → 25. Count the center only once."
+  },
+  {
+    "id": 14,
+    "title": "Implementation of Bubble Sort",
+    "difficulty": "Easy",
+    "roles": [
+      "SE"
+    ],
+    "topic": "Arrays & Hashing",
+    "history": "Independent practice exercise",
+    "desc": "Sort an array of N integers using adjacent element comparisons.",
+    "approach": "Nested iteration comparing adjacent pairs.",
+    "time": "O(N^2)",
+    "space": "O(1)",
+    "leetcode": "https://www.geeksforgeeks.org/problems/bubble-sort/1",
+    "lcName": "GeeksforGeeks: Bubble Sort",
+    "platform": "GeeksforGeeks",
+    "example": "[4,1,3] → [1,3,4]. After the first left-to-right pass the largest item is already last."
+  },
+  {
+    "id": 15,
+    "title": "Check if a Number is a Power of Two",
+    "difficulty": "Easy",
+    "roles": [
+      "SE",
+      "DSE"
+    ],
+    "topic": "Bit Manipulation & Tries",
+    "history": "Independent practice exercise",
+    "desc": "Determine whether integer N > 0 is 2^k.",
+    "approach": "Bitwise evaluation using N > 0 && (N & (N - 1)) == 0.",
+    "time": "O(1)",
+    "space": "O(1)",
+    "leetcode": "https://leetcode.com/problems/power-of-two/",
+    "lcName": "LeetCode 231: Power of Two",
+    "platform": "LeetCode",
+    "example": "16 → true. 18 → false. Remember that 1 is two raised to zero."
+  },
+  {
+    "id": 16,
+    "title": "Intersection of Two Arrays",
+    "difficulty": "Easy",
+    "roles": [
+      "SE",
+      "DSE"
+    ],
+    "topic": "Arrays & Hashing",
+    "history": "Independent practice exercise",
+    "desc": "Given two integer arrays nums1 and nums2, return an array of their intersection.",
+    "approach": "Store elements of nums1 in a hash set, then iterate nums2 collecting common elements.",
+    "time": "O(N + M)",
+    "space": "O(N)",
+    "leetcode": "https://leetcode.com/problems/intersection-of-two-arrays/",
+    "lcName": "LeetCode 349: Intersection of Two Arrays",
+    "platform": "LeetCode",
+    "example": "[1,2,2] and [2,2,3] → [2]. Return each shared value once."
+  },
+  {
+    "id": 17,
+    "title": "Contains Duplicate",
+    "difficulty": "Easy",
+    "roles": [
+      "SE"
+    ],
+    "topic": "Arrays & Hashing",
+    "history": "Independent practice exercise",
+    "desc": "Given an integer array nums, return true if any value appears at least twice.",
+    "approach": "Insert elements into a hash set; if element exists, return true.",
+    "time": "O(N)",
+    "space": "O(N)",
+    "leetcode": "https://leetcode.com/problems/contains-duplicate/",
+    "lcName": "LeetCode 217: Contains Duplicate",
+    "platform": "LeetCode",
+    "example": "[5,1,5] → true. [5,1] → false."
+  },
+  {
+    "id": 18,
+    "title": "Maximum Ascending Subarray Sum",
+    "difficulty": "Easy",
+    "roles": [
+      "SE",
+      "DSE"
+    ],
+    "topic": "Arrays & Hashing",
+    "history": "Independent practice exercise",
+    "desc": "Given an array of positive integers nums, return maximum possible sum of an ascending subarray.",
+    "approach": "Track current ascending subarray sum and update max sum when elements decrease.",
+    "time": "O(N)",
+    "space": "O(1)",
+    "leetcode": "https://leetcode.com/problems/maximum-ascending-subarray-sum/",
+    "lcName": "LeetCode 1800: Max Ascending Subarray",
+    "platform": "LeetCode",
+    "example": "[3,4,2,9] → 11 from [2,9]. Adjacent values must increase strictly."
+  },
+  {
+    "id": 19,
+    "title": "Length of Last Word",
+    "difficulty": "Easy",
+    "roles": [
+      "SE"
+    ],
+    "topic": "Strings & Text Processing",
+    "history": "Independent practice exercise",
+    "desc": "Given a string s consisting of words and spaces, return length of last word.",
+    "approach": "Scan string from right to left, skipping trailing spaces and counting characters.",
+    "time": "O(N)",
+    "space": "O(1)",
+    "leetcode": "https://leetcode.com/problems/length-of-last-word/",
+    "lcName": "LeetCode 58: Length of Last Word",
+    "platform": "LeetCode",
+    "example": "\"go home  \" → 4. Trailing spaces do not count toward the length."
+  },
+  {
+    "id": 20,
+    "title": "Valid Perfect Square",
+    "difficulty": "Easy",
+    "roles": [
+      "SE",
+      "DSE"
+    ],
+    "topic": "Math & Number Theory",
+    "history": "Independent practice exercise",
+    "desc": "Given a positive integer num, return true if num is a perfect square.",
+    "approach": "Use binary search in range [1, num] comparing mid * mid with num.",
+    "time": "O(log N)",
+    "space": "O(1)",
+    "leetcode": "https://leetcode.com/problems/valid-perfect-square/",
+    "lcName": "LeetCode 367: Valid Perfect Square",
+    "platform": "LeetCode",
+    "example": "81 → true and 82 → false. Use integer comparisons."
+  },
+  {
+    "id": 21,
+    "title": "Merge Sorted Array",
+    "difficulty": "Easy",
+    "roles": [
+      "SE",
+      "DSE"
+    ],
+    "topic": "Arrays & Hashing",
+    "history": "Independent practice exercise",
+    "desc": "Merge two sorted arrays nums1 and nums2 into nums1 in non-decreasing order.",
+    "approach": "Three pointers filling nums1 from right to left to avoid extra memory.",
+    "time": "O(M + N)",
+    "space": "O(1)",
+    "leetcode": "https://leetcode.com/problems/merge-sorted-array/",
+    "lcName": "LeetCode 88: Merge Sorted Array",
+    "platform": "LeetCode",
+    "example": "[1,4,0,0] with two valid items and [2,5] becomes [1,2,4,5]. The final slots are reserved space."
+  },
+  {
+    "id": 22,
+    "title": "Square Root of Integer",
+    "difficulty": "Easy",
+    "roles": [
+      "SE"
+    ],
+    "topic": "Math & Number Theory",
+    "history": "Independent practice exercise",
+    "desc": "Compute and return floor of square root of integer x.",
+    "approach": "Binary search in range [0, x].",
+    "time": "O(log X)",
+    "space": "O(1)",
+    "leetcode": "https://www.geeksforgeeks.org/problems/square-root/1",
+    "lcName": "GeeksforGeeks: Square Root",
+    "platform": "GeeksforGeeks",
+    "example": "15 → 3 because 3² ≤ 15 and 4² > 15. Accept any nonnegative integer."
+  },
+  {
+    "id": 23,
+    "title": "Majority Element",
+    "difficulty": "Easy",
+    "roles": [
+      "SE",
+      "DSE"
+    ],
+    "topic": "Arrays & Hashing",
+    "history": "Independent practice exercise",
+    "desc": "Find the element occurring more than n/2 times. Such an element is guaranteed.",
+    "approach": "Boyer-Moore Voting Algorithm.",
+    "time": "O(N)",
+    "space": "O(1)",
+    "leetcode": "https://leetcode.com/problems/majority-element/",
+    "lcName": "LeetCode 169: Majority Element",
+    "platform": "LeetCode",
+    "example": "[2,1,2,2,1] → 2. It occupies three of five positions."
+  },
+  {
+    "id": 24,
+    "title": "Climbing Stairs",
+    "difficulty": "Easy",
+    "roles": [
+      "SE",
+      "DSE"
+    ],
+    "topic": "Dynamic Programming",
+    "history": "Independent practice exercise",
+    "desc": "Takes N steps to reach top. Each time climb 1 or 2 steps. How many distinct ways?",
+    "approach": "Dynamic programming: dp[i] = dp[i-1] + dp[i-2].",
+    "time": "O(N)",
+    "space": "O(1)",
+    "leetcode": "https://leetcode.com/problems/climbing-stairs/",
+    "lcName": "LeetCode 70: Climbing Stairs",
+    "platform": "LeetCode",
+    "example": "For 4 stairs, take steps of size 1 or 2. There are 5 ordered routes, including 1+2+1."
+  },
+  {
+    "id": 25,
+    "title": "Single Number",
+    "difficulty": "Easy",
+    "roles": [
+      "SE",
+      "DSE"
+    ],
+    "topic": "Bit Manipulation & Tries",
+    "history": "Independent practice exercise",
+    "desc": "Every element appears twice except one. Find that single non-repeated element.",
+    "approach": "Cumulative XOR over array. x ^ x = 0 and x ^ 0 = x.",
+    "time": "O(N)",
+    "space": "O(1)",
+    "leetcode": "https://leetcode.com/problems/single-number/",
+    "lcName": "LeetCode 136: Single Number",
+    "platform": "LeetCode"
+  },
+  {
+    "id": 26,
+    "title": "Pascal's Triangle",
+    "difficulty": "Easy",
+    "roles": [
+      "SE",
+      "DSE"
+    ],
+    "topic": "Arrays & Hashing",
+    "history": "Independent practice exercise",
+    "desc": "Given numRows, generate first numRows of Pascal's Triangle.",
+    "approach": "Iterative construction where item[i][j] = prev[i-1][j-1] + prev[i-1][j].",
+    "time": "O(N^2)",
+    "space": "O(N^2)",
+    "leetcode": "https://leetcode.com/problems/pascals-triangle/",
+    "lcName": "LeetCode 118: Pascal's Triangle",
+    "platform": "LeetCode",
+    "example": "4 rows → [[1],[1,1],[1,2,1],[1,3,3,1]]. Each row starts and ends with 1."
+  },
+  {
+    "id": 27,
+    "title": "Remove Duplicates from Sorted Array",
+    "difficulty": "Easy",
+    "roles": [
+      "SE"
+    ],
+    "topic": "Two Pointers & Sliding Window",
+    "history": "Independent practice exercise",
+    "desc": "Remove duplicates in-place from sorted array, returning unique element count.",
+    "approach": "Two pointers: write index pointer and fast scanner pointer.",
+    "time": "O(N)",
+    "space": "O(1)",
+    "leetcode": "https://leetcode.com/problems/remove-duplicates-from-sorted-array/",
+    "lcName": "LeetCode 26: Remove Duplicates from Sorted Array",
+    "platform": "LeetCode",
+    "example": "[1,1,2,2,3] → 3. The first three positions must contain 1,2,3. Ignore the suffix."
+  },
+  {
+    "id": 28,
+    "title": "Maximum Subarray (Kadane's Algorithm)",
+    "difficulty": "Medium",
+    "roles": [
+      "SE",
+      "DSE"
+    ],
+    "topic": "Arrays & Hashing",
+    "history": "Independent practice exercise",
+    "desc": "Find contiguous subarray with largest sum.",
+    "approach": "Kadane's Algorithm tracking current max sum and global max sum.",
+    "time": "O(N)",
+    "space": "O(1)",
+    "leetcode": "https://leetcode.com/problems/maximum-subarray/",
+    "lcName": "LeetCode 53: Maximum Subarray",
+    "platform": "LeetCode"
+  },
+  {
+    "id": 29,
+    "title": "Symmetric Tree",
+    "difficulty": "Easy",
+    "roles": [
+      "SE",
+      "DSE"
+    ],
+    "topic": "Trees & Graphs",
+    "history": "Independent practice exercise",
+    "desc": "Check whether a binary tree is a mirror image of itself.",
+    "approach": "Recursive DFS comparing left subtree with right subtree.",
+    "time": "O(N)",
+    "space": "O(H)",
+    "leetcode": "https://leetcode.com/problems/symmetric-tree/",
+    "lcName": "LeetCode 101: Symmetric Tree",
+    "platform": "LeetCode",
+    "example": "[1,2,2,3,4,4,3] in level order → true. Compare outer children with each other first."
+  },
+  {
+    "id": 30,
+    "title": "Maximum Depth of Binary Tree",
+    "difficulty": "Easy",
+    "roles": [
+      "SE"
+    ],
+    "topic": "Trees & Graphs",
+    "history": "Independent practice exercise",
+    "desc": "Return height or maximum depth from root to leaf node.",
+    "approach": "Recursive DFS computing 1 + max(depth(left), depth(right)).",
+    "time": "O(N)",
+    "space": "O(H)",
+    "leetcode": "https://leetcode.com/problems/maximum-depth-of-binary-tree/",
+    "lcName": "LeetCode 104: Max Depth of Binary Tree",
+    "platform": "LeetCode",
+    "example": "A root with one leaf child → 2. An empty tree has depth 0."
+  },
+  {
+    "id": 31,
+    "title": "Best Time to Buy and Sell Stock",
+    "difficulty": "Easy",
+    "roles": [
+      "SE",
+      "DSE"
+    ],
+    "topic": "Arrays & Hashing",
+    "history": "Independent practice exercise",
+    "desc": "Maximize profit achievable through single buy and sell transaction.",
+    "approach": "Track minimum price seen so far and max profit.",
+    "time": "O(N)",
+    "space": "O(1)",
+    "leetcode": "https://leetcode.com/problems/best-time-to-buy-and-sell-stock/",
+    "lcName": "LeetCode 121: Buy and Sell Stock",
+    "platform": "LeetCode",
+    "example": "[7,1,5,3,6,4] → 5. Buy at 1 and sell later at 6. Return zero if no trade helps."
+  },
+  {
+    "id": 32,
+    "title": "Move Zeroes",
+    "difficulty": "Easy",
+    "roles": [
+      "SE"
+    ],
+    "topic": "Arrays & Hashing",
+    "history": "Independent practice exercise",
+    "desc": "Shift all zeroes to end of array in-place maintaining relative order.",
+    "approach": "Two-pointer write index technique.",
+    "time": "O(N)",
+    "space": "O(1)",
+    "leetcode": "https://leetcode.com/problems/move-zeroes/",
+    "lcName": "LeetCode 283: Move Zeroes",
+    "platform": "LeetCode",
+    "example": "[0,1,0,3,12] → [1,3,12,0,0]. Preserve the relative order of nonzero items."
+  },
+  {
+    "id": 33,
+    "title": "Missing Number in Array",
+    "difficulty": "Easy",
+    "roles": [
+      "SE",
+      "DSE"
+    ],
+    "topic": "Math & Number Theory",
+    "history": "Independent practice exercise",
+    "desc": "Find single missing integer in array from 1 to N.",
+    "approach": "Expected sum subtraction.",
+    "time": "O(N)",
+    "space": "O(1)",
+    "leetcode": "https://www.geeksforgeeks.org/problems/missing-number-in-array1416/1",
+    "lcName": "GeeksforGeeks: Missing Number",
+    "platform": "GeeksforGeeks",
+    "example": "[1,2,4,5] → 3. The upper bound is the array length plus one."
+  },
+  {
+    "id": 34,
+    "title": "Valid Parentheses",
+    "difficulty": "Easy",
+    "roles": [
+      "SE",
+      "DSE"
+    ],
+    "topic": "Strings & Text Processing",
+    "history": "Independent practice exercise",
+    "desc": "Check if bracket sequence '()[]{}' is balanced.",
+    "approach": "Stack data structure pushing opening brackets.",
+    "time": "O(N)",
+    "space": "O(N)",
+    "leetcode": "https://leetcode.com/problems/valid-parentheses/",
+    "lcName": "LeetCode 20: Valid Parentheses",
+    "platform": "LeetCode",
+    "example": "([{}]) → true but ([)] → false. Every closing bracket must match the latest unclosed opener."
+  },
+  {
+    "id": 35,
+    "title": "Linked List Cycle",
+    "difficulty": "Easy",
+    "roles": [
+      "SE",
+      "DSE"
+    ],
+    "topic": "Two Pointers & Sliding Window",
+    "history": "Independent practice exercise",
+    "desc": "Determine if linked list contains a loop.",
+    "approach": "Floyd's Tortoise and Hare algorithm.",
+    "time": "O(N)",
+    "space": "O(1)",
+    "leetcode": "https://leetcode.com/problems/linked-list-cycle/",
+    "lcName": "LeetCode 141: Linked List Cycle",
+    "platform": "LeetCode",
+    "example": "If the last node points back to the second node, return true. Equal values alone do not form a cycle."
+  },
+  {
+    "id": 36,
+    "title": "Longest Substring Without Repeating Characters",
+    "difficulty": "Medium",
+    "roles": [
+      "DSE",
+      "SP"
+    ],
+    "topic": "Two Pointers & Sliding Window",
+    "history": "Independent practice exercise",
+    "desc": "Compute maximum length of contiguous substring containing unique characters.",
+    "approach": "Sliding window with hash map storing last seen index of each character.",
+    "time": "O(N)",
+    "space": "O(min(N, Alphabet))",
+    "leetcode": "https://leetcode.com/problems/longest-substring-without-repeating-characters/",
+    "lcName": "LeetCode 3: Longest Substring",
+    "platform": "LeetCode"
+  },
+  {
+    "id": 37,
+    "title": "Next Permutation",
+    "difficulty": "Medium",
+    "roles": [
+      "DSE",
+      "SP"
+    ],
+    "topic": "Arrays & Hashing",
+    "history": "Independent practice exercise",
+    "desc": "Rearrange numbers into lexicographically next greater permutation in-place.",
+    "approach": "Find rightmost pivot, swap with smallest greater element on right, reverse suffix.",
+    "time": "O(N)",
+    "space": "O(1)",
+    "leetcode": "https://leetcode.com/problems/next-permutation/",
+    "lcName": "LeetCode 31: Next Permutation",
+    "platform": "LeetCode",
+    "example": "[1,3,2] → [2,1,3]. Wrap [3,2,1] to [1,2,3]."
+  },
+  {
+    "id": 38,
+    "title": "Maximum Product Subarray",
+    "difficulty": "Medium",
+    "roles": [
+      "DSE",
+      "SP"
+    ],
+    "topic": "Dynamic Programming",
+    "history": "Independent practice exercise",
+    "desc": "Identify contiguous subarray producing largest numerical product.",
+    "approach": "Dynamic programming keeping max_product and min_product concurrently.",
+    "time": "O(N)",
+    "space": "O(1)",
+    "leetcode": "https://leetcode.com/problems/maximum-product-subarray/",
+    "lcName": "LeetCode 152: Max Product Subarray",
+    "platform": "LeetCode",
+    "example": "[−2,3,−4] → 24. Two negatives can turn a running minimum into a maximum."
+  },
+  {
+    "id": 39,
+    "title": "Container With Most Water",
+    "difficulty": "Medium",
+    "roles": [
+      "DSE",
+      "SP"
+    ],
+    "topic": "Two Pointers & Sliding Window",
+    "history": "Independent practice exercise",
+    "desc": "Given N height lines, find two lines that together with x-axis form container holding max water.",
+    "approach": "Two pointers at outer ends, moving pointer with smaller height inward.",
+    "time": "O(N)",
+    "space": "O(1)",
+    "leetcode": "https://leetcode.com/problems/container-with-most-water/",
+    "lcName": "LeetCode 11: Container With Most Water",
+    "platform": "LeetCode",
+    "example": "[1,8,6,2,5,4,8,3,7] → 49 using heights 8 and 7 seven positions apart."
+  },
+  {
+    "id": 40,
+    "title": "3Sum",
+    "difficulty": "Medium",
+    "roles": [
+      "DSE",
+      "SP"
+    ],
+    "topic": "Two Pointers & Sliding Window",
+    "history": "Independent practice exercise",
+    "desc": "Find all unique triplets in array summing to zero.",
+    "approach": "Sort array, iterate fixed element, and use two pointers for remaining pair.",
+    "time": "O(N^2)",
+    "space": "O(1)",
+    "leetcode": "https://leetcode.com/problems/3sum/",
+    "lcName": "LeetCode 15: 3Sum",
+    "platform": "LeetCode",
+    "example": "[−1,0,1,2,−1,−4] → [−1,−1,2] and [−1,0,1]. Use three distinct indices."
+  },
+  {
+    "id": 41,
+    "title": "Word Search",
+    "difficulty": "Medium",
+    "roles": [
+      "DSE",
+      "SP"
+    ],
+    "topic": "Trees & Graphs",
+    "history": "Independent practice exercise",
+    "desc": "Check if word exists in 2D grid of characters using adjacent cells.",
+    "approach": "Backtracking DFS exploring 4 directions.",
+    "time": "O(N * M * 4^L)",
+    "space": "O(L)",
+    "leetcode": "https://leetcode.com/problems/word-search/",
+    "lcName": "LeetCode 79: Word Search",
+    "platform": "LeetCode",
+    "example": "Grid AB / CD supports ABD but not ABA. Move vertically or horizontally without revisiting a cell."
+  },
+  {
+    "id": 42,
+    "title": "Coin Change II (Combination Count)",
+    "difficulty": "Medium",
+    "roles": [
+      "DSE",
+      "SP"
+    ],
+    "topic": "Dynamic Programming",
+    "history": "Independent practice exercise",
+    "desc": "Find number of combinations making up amount using given coins.",
+    "approach": "Unbounded Knapsack 1D DP: dp[i] += dp[i - coin].",
+    "time": "O(N * Amount)",
+    "space": "O(Amount)",
+    "leetcode": "https://leetcode.com/problems/coin-change-ii/",
+    "lcName": "LeetCode 518: Coin Change II",
+    "platform": "LeetCode"
+  },
+  {
+    "id": 43,
+    "title": "Course Schedule (Cycle Detection in Directed Graph)",
+    "difficulty": "Medium",
+    "roles": [
+      "SP"
+    ],
+    "topic": "Trees & Graphs",
+    "history": "Independent practice exercise",
+    "desc": "Determine if possible to finish all courses given prerequisite pairs.",
+    "approach": "Topological Sort via Kahn's Algorithm or DFS recursion stack cycle detection.",
+    "time": "O(V + E)",
+    "space": "O(V + E)",
+    "leetcode": "https://leetcode.com/problems/course-schedule/",
+    "lcName": "LeetCode 207: Course Schedule",
+    "platform": "LeetCode"
+  },
+  {
+    "id": 44,
+    "title": "Find Peak Element",
+    "difficulty": "Medium",
+    "roles": [
+      "DSE"
+    ],
+    "topic": "Greedy & Searching",
+    "history": "Independent practice exercise",
+    "desc": "Find a peak element in array where element is strictly greater than neighbors.",
+    "approach": "Binary search comparing mid element with mid + 1.",
+    "time": "O(log N)",
+    "space": "O(1)",
+    "leetcode": "https://leetcode.com/problems/find-peak-element/",
+    "lcName": "LeetCode 162: Find Peak Element",
+    "platform": "LeetCode",
+    "example": "[1,4,2,3] → index 1 or 3. Assume unequal adjacent values and imaginary negative infinity beyond each end."
+  },
+  {
+    "id": 45,
+    "title": "House Robber",
+    "difficulty": "Medium",
+    "roles": [
+      "DSE",
+      "SP"
+    ],
+    "topic": "Dynamic Programming",
+    "history": "Independent practice exercise",
+    "desc": "Maximize storable wealth from non-adjacent houses.",
+    "approach": "1D DP: dp[i] = max(dp[i-1], dp[i-2] + nums[i]).",
+    "time": "O(N)",
+    "space": "O(1)",
+    "leetcode": "https://leetcode.com/problems/house-robber/",
+    "lcName": "LeetCode 198: House Robber",
+    "platform": "LeetCode",
+    "example": "[2,7,9,3,1] → 12 by selecting 2,9,1. Houses form a line."
+  },
+  {
+    "id": 46,
+    "title": "Sort Colors (Dutch National Flag)",
+    "difficulty": "Medium",
+    "roles": [
+      "DSE",
+      "SP"
+    ],
+    "topic": "Two Pointers & Sliding Window",
+    "history": "Independent practice exercise",
+    "desc": "Sort array of 0s, 1s, and 2s in single pass.",
+    "approach": "Three-pointer partition (low, mid, high).",
+    "time": "O(N)",
+    "space": "O(1)",
+    "leetcode": "https://leetcode.com/problems/sort-colors/",
+    "lcName": "LeetCode 75: Sort Colors",
+    "platform": "LeetCode",
+    "example": "[2,0,2,1,1,0] → [0,0,1,1,2,2]. Use constant extra space."
+  },
+  {
+    "id": 47,
+    "title": "Top K Frequent Elements",
+    "difficulty": "Medium",
+    "roles": [
+      "DSE",
+      "SP"
+    ],
+    "topic": "Arrays & Hashing",
+    "history": "Independent practice exercise",
+    "desc": "Find K most frequent elements in an array.",
+    "approach": "Min-heap or bucket sort.",
+    "time": "O(N log K)",
+    "space": "O(N)",
+    "leetcode": "https://leetcode.com/problems/top-k-frequent-elements/",
+    "lcName": "LeetCode 347: Top K Frequent Elements",
+    "platform": "LeetCode",
+    "example": "[3,3,3,1,1,2] with k=2 → [3,1] in either order. Assume a unique top set."
+  },
+  {
+    "id": 48,
+    "title": "Search in Rotated Sorted Array",
+    "difficulty": "Medium",
+    "roles": [
+      "DSE",
+      "SP"
+    ],
+    "topic": "Greedy & Searching",
+    "history": "Independent practice exercise",
+    "desc": "Find target in rotated sorted array in O(log N) time.",
+    "approach": "Modified binary search determining sorted side.",
+    "time": "O(log N)",
+    "space": "O(1)",
+    "leetcode": "https://leetcode.com/problems/search-in-rotated-sorted-array/",
+    "lcName": "LeetCode 33: Search in Rotated Sorted Array",
+    "platform": "LeetCode",
+    "example": "[4,5,6,1,2,3] and target 2 → index 4. Assume distinct values. Return −1 on a miss."
+  },
+  {
+    "id": 49,
+    "title": "Rotting Oranges",
+    "difficulty": "Medium",
+    "roles": [
+      "DSE",
+      "SP"
+    ],
+    "topic": "Trees & Graphs",
+    "history": "Independent practice exercise",
+    "desc": "Calculate minimum time required to rot all fresh oranges in grid.",
+    "approach": "Multi-source BFS using queue.",
+    "time": "O(R * C)",
+    "space": "O(R * C)",
+    "leetcode": "https://leetcode.com/problems/rotting-oranges/",
+    "lcName": "LeetCode 994: Rotting Oranges",
+    "platform": "LeetCode",
+    "example": "[[2,1],[0,1]] → 2 minutes. Every minute a rotten orange (2) infects adjacent fresh oranges (1) in four directions. Empty cells (0) block spread. Return −1 if any stay fresh."
+  },
+  {
+    "id": 50,
+    "title": "Binary Tree Zigzag Level Order Traversal",
+    "difficulty": "Medium",
+    "roles": [
+      "DSE",
+      "SP"
+    ],
+    "topic": "Trees & Graphs",
+    "history": "Independent practice exercise",
+    "desc": "Return level order traversal alternating left-to-right and right-to-left.",
+    "approach": "BFS with level deque flag.",
+    "time": "O(N)",
+    "space": "O(N)",
+    "leetcode": "https://leetcode.com/problems/binary-tree-zigzag-level-order-traversal/",
+    "lcName": "LeetCode 103: Zigzag Level Order Traversal",
+    "platform": "LeetCode",
+    "example": "[1,2,3,4,5] in level order → [[1],[3,2],[4,5]]."
+  },
+  {
+    "id": 51,
+    "title": "Min Stack Implementation",
+    "difficulty": "Medium",
+    "roles": [
+      "DSE"
+    ],
+    "topic": "Arrays & Hashing",
+    "history": "Independent practice exercise",
+    "desc": "Design stack supporting min element lookup in O(1) time.",
+    "approach": "Dual stack or pair stack.",
+    "time": "O(1)",
+    "space": "O(N)",
+    "leetcode": "https://leetcode.com/problems/min-stack/",
+    "lcName": "LeetCode 155: Min Stack",
+    "platform": "LeetCode",
+    "example": "Push 4, push 2, query minimum → 2. After popping, minimum → 4. Support duplicate minima."
+  },
+  {
+    "id": 52,
+    "title": "Subsets (Power Set Generation)",
+    "difficulty": "Medium",
+    "roles": [
+      "DSE",
+      "SP"
+    ],
+    "topic": "Arrays & Hashing",
+    "history": "Independent practice exercise",
+    "desc": "Return all possible subsets (power set) of unique integers.",
+    "approach": "Backtracking or bitmask iteration.",
+    "time": "O(N * 2^N)",
+    "space": "O(N)",
+    "leetcode": "https://leetcode.com/problems/subsets/",
+    "lcName": "LeetCode 78: Subsets",
+    "platform": "LeetCode",
+    "example": "[1,2] → [[],[1],[2],[1,2]]. Include the empty selection."
+  },
+  {
+    "id": 53,
+    "title": "Group Anagrams",
+    "difficulty": "Medium",
+    "roles": [
+      "DSE"
+    ],
+    "topic": "Strings & Text Processing",
+    "history": "Independent practice exercise",
+    "desc": "Group array of strings into anagram sets.",
+    "approach": "Hash map with character frequency count as key.",
+    "time": "O(N * L)",
+    "space": "O(N * L)",
+    "leetcode": "https://leetcode.com/problems/group-anagrams/",
+    "lcName": "LeetCode 49: Group Anagrams",
+    "platform": "LeetCode",
+    "example": "[eat,tea,bat] → [[eat,tea],[bat]]. Group order does not matter."
+  },
+  {
+    "id": 54,
+    "title": "Combination Sum",
+    "difficulty": "Medium",
+    "roles": [
+      "DSE",
+      "SP"
+    ],
+    "topic": "Dynamic Programming",
+    "history": "Independent practice exercise",
+    "desc": "Find all unique combinations summing to target with unlimited element reuse.",
+    "approach": "Backtracking DFS.",
+    "time": "O(N^(T/minimum + 1) + output size)",
+    "space": "O(T)",
+    "leetcode": "https://leetcode.com/problems/combination-sum/",
+    "lcName": "LeetCode 39: Combination Sum",
+    "platform": "LeetCode",
+    "example": "Positive candidates [2,3,7] and target 7 → [[2,2,3],[7]]. Reordering a combination creates no new answer."
+  },
+  {
+    "id": 55,
+    "title": "Palindrome Linked List",
+    "difficulty": "Medium",
+    "roles": [
+      "SE",
+      "DSE"
+    ],
+    "topic": "Two Pointers & Sliding Window",
+    "history": "Independent practice exercise",
+    "desc": "Check if singly linked list is palindrome in O(N) time and O(1) space.",
+    "approach": "Fast/slow pointers to find middle, reverse second half, compare.",
+    "time": "O(N)",
+    "space": "O(1)",
+    "leetcode": "https://leetcode.com/problems/palindrome-linked-list/",
+    "lcName": "LeetCode 234: Palindrome Linked List",
+    "platform": "LeetCode",
+    "example": "1 → 2 → 1 returns true. Try an even-length list next."
+  },
+  {
+    "id": 56,
+    "title": "Subset Sum Problem",
+    "difficulty": "Medium",
+    "roles": [
+      "DSE",
+      "SP"
+    ],
+    "topic": "Dynamic Programming",
+    "history": "Independent practice exercise",
+    "desc": "Determine if non-negative integer subset sums to target S.",
+    "approach": "1D DP array updated in reverse.",
+    "time": "O(N * S)",
+    "space": "O(S)",
+    "leetcode": "https://www.geeksforgeeks.org/problems/subset-sum-problem1611/1",
+    "lcName": "GeeksforGeeks: Subset Sum Problem",
+    "platform": "GeeksforGeeks",
+    "example": "[3,5,8] and target 6 → false. Each position can be used at most once."
+  },
+  {
+    "id": 57,
+    "title": "Implement Trie (Prefix Tree)",
+    "difficulty": "Medium",
+    "roles": [
+      "SP"
+    ],
+    "topic": "Bit Manipulation & Tries",
+    "history": "Independent practice exercise",
+    "desc": "Implement prefix tree with insert, search, and startsWith.",
+    "approach": "TrieNode array of size 26.",
+    "time": "O(L)",
+    "space": "O(Alphabet * L * N)",
+    "leetcode": "https://leetcode.com/problems/implement-trie-prefix-tree/",
+    "lcName": "LeetCode 208: Implement Trie",
+    "platform": "LeetCode",
+    "example": "Insert cat. The prefix ca exists, but exact search for ca returns false. Use lowercase English words."
+  },
+  {
+    "id": 58,
+    "title": "LRU Cache Design",
+    "difficulty": "Medium",
+    "roles": [
+      "SP"
+    ],
+    "topic": "Arrays & Hashing",
+    "history": "Independent practice exercise",
+    "desc": "Design Least Recently Used (LRU) cache with O(1) get and put.",
+    "approach": "Hash map + Doubly Linked List.",
+    "time": "O(1)",
+    "space": "O(Capacity)",
+    "leetcode": "https://leetcode.com/problems/lru-cache/",
+    "lcName": "LeetCode 146: LRU Cache",
+    "platform": "LeetCode",
+    "example": "Capacity 2. Insert A and B, read A, then insert C. Evict B because its last use is oldest."
+  },
+  {
+    "id": 59,
+    "title": "Reverse Stack Using Recursion",
+    "difficulty": "Medium",
+    "roles": [
+      "DSE"
+    ],
+    "topic": "Arrays & Hashing",
+    "history": "Independent practice exercise",
+    "desc": "Reverse stack without extra loops.",
+    "approach": "Pop elements recursively, insert at bottom.",
+    "time": "O(N^2)",
+    "space": "O(N)",
+    "leetcode": "https://www.geeksforgeeks.org/problems/reverse-a-stack/1",
+    "lcName": "GeeksforGeeks: Reverse a Stack",
+    "platform": "GeeksforGeeks",
+    "example": "Stack [1,2,3] with top 3 becomes [3,2,1] with top 1. Use recursion and ordinary stack operations."
+  },
+  {
+    "id": 60,
+    "title": "RPG Monster Defeat",
+    "difficulty": "Medium",
+    "roles": [
+      "DSE",
+      "SP"
+    ],
+    "topic": "Greedy & Searching",
+    "history": "Independent practice exercise",
+    "desc": "A monster (r,g) needs at least r power and adds g ≥ 0 once beaten. Maximize wins. Power 2 and [(4,1),(2,2)] gives 2.",
+    "approach": "Sort by requirement. Take each affordable fight because power never drops. Stop when even the cheapest remaining fight is impossible.",
+    "time": "O(n log n)",
+    "space": "O(n)",
+    "leetcode": "",
+    "lcName": "InfyTrack exercise",
+    "platform": "InfyTrack"
+  },
+  {
+    "id": 61,
+    "title": "Periodic Prefixes",
+    "difficulty": "Medium",
+    "roles": [
+      "SP"
+    ],
+    "topic": "Strings & Text Processing",
+    "history": "Independent practice exercise",
+    "desc": "Count prefixes made of at least two repeats of a shorter string. For ababab the answer is 2 (abab and ababab).",
+    "approach": "Build the KMP prefix function. For length i the candidate period is i minus the longest proper border. Count when the period divides i and is smaller than i.",
+    "time": "O(n)",
+    "space": "O(n)",
+    "leetcode": "",
+    "lcName": "InfyTrack exercise",
+    "platform": "InfyTrack"
+  },
+  {
+    "id": 62,
+    "title": "Prime Factor Segments",
+    "difficulty": "Medium",
+    "roles": [
+      "SP"
+    ],
+    "topic": "Math & Number Theory",
+    "history": "Independent practice exercise",
+    "desc": "Maximize disjoint nonempty segments whose product has at least k distinct prime factors. Values are 2 to M and k is positive. [2,3,6], k=2 gives 2.",
+    "approach": "Precompute smallest prime factors. Insert factors into a set. Close a segment as soon as it qualifies, leaving the longest suffix possible. Never multiply the values.",
+    "time": "O(M log log M + n log M)",
+    "space": "O(M)",
+    "leetcode": "",
+    "lcName": "InfyTrack exercise",
+    "platform": "InfyTrack"
+  },
+  {
+    "id": 63,
+    "title": "Binary Strings Without K Consecutive Ones",
+    "difficulty": "Medium",
+    "roles": [
+      "SP"
+    ],
+    "topic": "Dynamic Programming",
+    "history": "Independent practice exercise",
+    "desc": "Count length n binary strings avoiding k consecutive ones modulo 1000000007. For n=3,k=2 return 5.",
+    "approach": "Begin with one empty string. Track counts by trailing run length below k. Zero resets all runs, one advances each run unless it reaches k.",
+    "time": "O(nk)",
+    "space": "O(k)",
+    "leetcode": "",
+    "lcName": "InfyTrack exercise",
+    "platform": "InfyTrack"
+  },
+  {
+    "id": 64,
+    "title": "Parity Jump Score",
+    "difficulty": "Medium",
+    "roles": [
+      "SP"
+    ],
+    "topic": "Dynamic Programming",
+    "history": "Independent practice exercise",
+    "desc": "Choose a nonempty subsequence maximizing sum minus cost c ≥ 0 per change of parity. [3,2,5] with c=2 gives 8.",
+    "approach": "Track best even and odd endings. Extend the same parity freely or subtract c before crossing. Compare with starting fresh and skipping.",
+    "time": "O(n)",
+    "space": "O(1)",
+    "leetcode": "",
+    "lcName": "InfyTrack exercise",
+    "platform": "InfyTrack"
+  },
+  {
+    "id": 65,
+    "title": "K Even Adjacent Products",
+    "difficulty": "Medium",
+    "roles": [
+      "DSE",
+      "SP"
+    ],
+    "topic": "Math & Number Theory",
+    "history": "Independent practice exercise",
+    "desc": "Count binary arrays of length n ≥ 1 with exactly k adjacent pairs having even product, modulo 1000000007. For n=2,k=1 return 3.",
+    "approach": "Track last bit and count. Start with both single bits at count 0. Append each possible bit and increment unless both bits are 1.",
+    "time": "O(n(k+1))",
+    "space": "O(k+1)",
+    "leetcode": "",
+    "lcName": "InfyTrack exercise",
+    "platform": "InfyTrack"
+  },
+  {
+    "id": 66,
+    "title": "Coin Change (Fewest Coins)",
+    "difficulty": "Medium",
+    "roles": [
+      "DSE",
+      "SP"
+    ],
+    "topic": "Dynamic Programming",
+    "history": "Independent practice exercise",
+    "desc": "Find fewest coins needed to make amount A.",
+    "approach": "Bottom-up 1D DP.",
+    "time": "O(N * A)",
+    "space": "O(A)",
+    "leetcode": "https://leetcode.com/problems/coin-change/",
+    "lcName": "LeetCode 322: Coin Change",
+    "platform": "LeetCode"
+  },
+  {
+    "id": 67,
+    "title": "Edit Distance",
+    "difficulty": "Medium",
+    "roles": [
+      "DSE",
+      "SP"
+    ],
+    "topic": "Dynamic Programming",
+    "history": "Independent practice exercise",
+    "desc": "Min edit operations (insert, delete, replace) to convert word1 to word2.",
+    "approach": "2D DP Levenshtein distance table.",
+    "time": "O(M * N)",
+    "space": "O(M * N)",
+    "leetcode": "https://leetcode.com/problems/edit-distance/",
+    "lcName": "LeetCode 72: Edit Distance",
+    "platform": "LeetCode",
+    "example": "cat → cut costs one replacement. An empty string → cat costs three insertions."
+  },
+  {
+    "id": 68,
+    "title": "0/1 Knapsack Problem",
+    "difficulty": "Medium",
+    "roles": [
+      "DSE",
+      "SP"
+    ],
+    "topic": "Dynamic Programming",
+    "history": "Independent practice exercise",
+    "desc": "Select items, each at most once, to maximize value without exceeding the weight limit W.",
+    "approach": "1D DP array updated backwards.",
+    "time": "O(N * W)",
+    "space": "O(W)",
+    "leetcode": "https://www.geeksforgeeks.org/problems/0-1-knapsack-problem0917/1",
+    "lcName": "GeeksforGeeks: 0/1 Knapsack",
+    "platform": "GeeksforGeeks",
+    "example": "Weights [2,3,4], values [4,5,7], capacity 5 → 9. Take each item at most once."
+  },
+  {
+    "id": 69,
+    "title": "Word Break",
+    "difficulty": "Medium",
+    "roles": [
+      "DSE",
+      "SP"
+    ],
+    "topic": "Dynamic Programming",
+    "history": "Independent practice exercise",
+    "desc": "Check if string S can be segmented into space-separated dictionary words.",
+    "approach": "1D Boolean DP array.",
+    "time": "O(N^2)",
+    "space": "O(N)",
+    "leetcode": "https://leetcode.com/problems/word-break/",
+    "lcName": "LeetCode 139: Word Break",
+    "platform": "LeetCode",
+    "example": "applepenapple with dictionary [apple,pen] → true. Dictionary entries may repeat."
+  },
+  {
+    "id": 70,
+    "title": "Longest Increasing Subsequence",
+    "difficulty": "Medium",
+    "roles": [
+      "DSE",
+      "SP"
+    ],
+    "topic": "Dynamic Programming",
+    "history": "Independent practice exercise",
+    "desc": "Find length of longest strictly increasing subsequence.",
+    "approach": "DP + Binary Search (Patience Sorting).",
+    "time": "O(N log N)",
+    "space": "O(N)",
+    "leetcode": "https://leetcode.com/problems/longest-increasing-subsequence/",
+    "lcName": "LeetCode 300: LIS",
+    "platform": "LeetCode"
+  },
+  {
+    "id": 71,
+    "title": "Lowest Common Ancestor of a BST",
+    "difficulty": "Medium",
+    "roles": [
+      "DSE"
+    ],
+    "topic": "Trees & Graphs",
+    "history": "Independent practice exercise",
+    "desc": "Find LCA node of two given nodes p and q in BST.",
+    "approach": "BST traversal comparing values p, q with root.",
+    "time": "O(H)",
+    "space": "O(1)",
+    "leetcode": "https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-search-tree/",
+    "lcName": "LeetCode 235: LCA in BST",
+    "platform": "LeetCode",
+    "example": "In a BST with root 6 and children 2 and 8, the lowest common ancestor of 2 and 8 is 6. Both keys exist."
+  },
+  {
+    "id": 72,
+    "title": "Binary Tree Right Side View",
+    "difficulty": "Medium",
+    "roles": [
+      "DSE",
+      "SP"
+    ],
+    "topic": "Trees & Graphs",
+    "history": "Independent practice exercise",
+    "desc": "Return values of nodes visible when standing on right side of tree.",
+    "approach": "BFS level-order taking last element of each level.",
+    "time": "O(N)",
+    "space": "O(D)",
+    "leetcode": "https://leetcode.com/problems/binary-tree-right-side-view/",
+    "lcName": "LeetCode 199: Binary Tree Right Side View",
+    "platform": "LeetCode",
+    "example": "[1,2,3,null,5] in level order → [1,3,5]. A deeper left branch can still be visible."
+  },
+  {
+    "id": 73,
+    "title": "Partition Equal Subset Sum",
+    "difficulty": "Medium",
+    "roles": [
+      "DSE",
+      "SP"
+    ],
+    "topic": "Dynamic Programming",
+    "history": "Independent practice exercise",
+    "desc": "Partition array into two subsets with equal sum.",
+    "approach": "Subset Sum DP targeting total_sum / 2.",
+    "time": "O(N * Sum)",
+    "space": "O(Sum)",
+    "leetcode": "https://leetcode.com/problems/partition-equal-subset-sum/",
+    "lcName": "LeetCode 416: Partition Equal Subset Sum",
+    "platform": "LeetCode",
+    "example": "[1,5,11,5] → true. Isolate 11 and group the other three positive numbers."
+  },
+  {
+    "id": 74,
+    "title": "Decode Ways",
+    "difficulty": "Medium",
+    "roles": [
+      "DSE",
+      "SP"
+    ],
+    "topic": "Dynamic Programming",
+    "history": "Independent practice exercise",
+    "desc": "Count total ways to decode a digit string mapped to A-Z.",
+    "approach": "1D DP: dp[i] = dp[i-1] (if 1-9) + dp[i-2] (if 10-26).",
+    "time": "O(N)",
+    "space": "O(1)",
+    "leetcode": "https://leetcode.com/problems/decode-ways/",
+    "lcName": "LeetCode 91: Decode Ways",
+    "platform": "LeetCode",
+    "example": "226 → 3 using 2-2-6, 22-6 or 2-26. Map 1 through 26 to A through Z. Zero cannot stand alone."
+  },
+  {
+    "id": 75,
+    "title": "Unique Paths",
+    "difficulty": "Medium",
+    "roles": [
+      "DSE"
+    ],
+    "topic": "Dynamic Programming",
+    "history": "Independent practice exercise",
+    "desc": "Find total unique paths from top-left to bottom-right in M x N grid.",
+    "approach": "2D DP or Combinatorics C(m+n-2, m-1).",
+    "time": "O(M * N)",
+    "space": "O(N)",
+    "leetcode": "https://leetcode.com/problems/unique-paths/",
+    "lcName": "LeetCode 62: Unique Paths",
+    "platform": "LeetCode",
+    "example": "A 2 × 3 grid gives 3 paths. Only right and down steps are allowed."
+  },
+  {
+    "id": 76,
+    "title": "N-Queens Problem",
+    "difficulty": "Hard",
+    "roles": [
+      "SP"
+    ],
+    "topic": "Trees & Graphs",
+    "history": "Independent practice exercise",
+    "desc": "Place N queens on an N x N chessboard so no two queens attack each other.",
+    "approach": "Backtracking placing queens row by row using sets for columns and diagonals.",
+    "time": "O(N!)",
+    "space": "O(N)",
+    "leetcode": "https://leetcode.com/problems/n-queens/",
+    "lcName": "LeetCode 51: N-Queens",
+    "platform": "LeetCode",
+    "example": "n=4 has two solutions. One places queens in columns 2,4,1,3 using one-based rows."
+  },
+  {
+    "id": 77,
+    "title": "Median of Two Sorted Arrays",
+    "difficulty": "Hard",
+    "roles": [
+      "SP"
+    ],
+    "topic": "Greedy & Searching",
+    "history": "Independent practice exercise",
+    "desc": "Find median of two sorted arrays nums1 and nums2 of sizes M and N.",
+    "approach": "Binary search partitioning smaller array into left and right halves.",
+    "time": "O(log(min(M, N)))",
+    "space": "O(1)",
+    "leetcode": "https://leetcode.com/problems/median-of-two-sorted-arrays/",
+    "lcName": "LeetCode 4: Median of Two Sorted Arrays",
+    "platform": "LeetCode",
+    "example": "[1,3] and [2,4] → 2.5. At least one array must contain a value."
+  },
+  {
+    "id": 78,
+    "title": "Minimum Window Substring",
+    "difficulty": "Hard",
+    "roles": [
+      "SP"
+    ],
+    "topic": "Two Pointers & Sliding Window",
+    "history": "Independent practice exercise",
+    "desc": "Find smallest substring of s containing all characters of string t.",
+    "approach": "Sliding window expanding right pointer and contracting left pointer.",
+    "time": "O(|S| + |T|)",
+    "space": "O(|S| + |T|)",
+    "leetcode": "https://leetcode.com/problems/minimum-window-substring/",
+    "lcName": "LeetCode 76: Minimum Window Substring",
+    "platform": "LeetCode",
+    "example": "ADOBECODEBANC and ABC → BANC. Match repeated target characters with their full multiplicity."
+  },
+  {
+    "id": 79,
+    "title": "Maximal Rectangle",
+    "difficulty": "Hard",
+    "roles": [
+      "SP"
+    ],
+    "topic": "Dynamic Programming",
+    "history": "Independent practice exercise",
+    "desc": "Find largest rectangle containing only 1s in a 2D binary matrix.",
+    "approach": "Build row-wise height histogram and solve using Largest Rectangle in Histogram algorithm.",
+    "time": "O(R * C)",
+    "space": "O(C)",
+    "leetcode": "https://leetcode.com/problems/maximal-rectangle/",
+    "lcName": "LeetCode 85: Maximal Rectangle",
+    "platform": "LeetCode",
+    "example": "[[1,0,1],[1,1,1]] → area 3. Use the full bottom row."
+  },
+  {
+    "id": 80,
+    "title": "Longest Valid Parentheses",
+    "difficulty": "Hard",
+    "roles": [
+      "SP"
+    ],
+    "topic": "Strings & Text Processing",
+    "history": "Independent practice exercise",
+    "desc": "Find length of longest valid (well-formed) parentheses substring.",
+    "approach": "Stack storing indices or two-pass left-to-right and right-to-left scan.",
+    "time": "O(N)",
+    "space": "O(N)",
+    "leetcode": "https://leetcode.com/problems/longest-valid-parentheses/",
+    "lcName": "LeetCode 32: Longest Valid Parentheses",
+    "platform": "LeetCode",
+    "example": ")()()) → 4 from ()(). Only contiguous characters count."
+  },
+  {
+    "id": 81,
+    "title": "Word Ladder II",
+    "difficulty": "Hard",
+    "roles": [
+      "SP"
+    ],
+    "topic": "Trees & Graphs",
+    "history": "Independent practice exercise",
+    "desc": "Find all shortest transformation sequences from beginWord to endWord.",
+    "approach": "BFS to build shortest path graph, followed by backtracking DFS.",
+    "time": "O(N × 26 × L² + output size) with hashed words",
+    "space": "O(NL + edges + output size)",
+    "leetcode": "https://leetcode.com/problems/word-ladder-ii/",
+    "lcName": "LeetCode 126: Word Ladder II",
+    "platform": "LeetCode",
+    "example": "hit to cog with [hot,dot,dog,lot,log,cog] → hit-hot-dot-dog-cog and hit-hot-lot-log-cog. Change one letter per step and require every new word in the list."
+  },
+  {
+    "id": 82,
+    "title": "Palindrome Partitioning II (Min Cuts)",
+    "difficulty": "Hard",
+    "roles": [
+      "SP"
+    ],
+    "topic": "Dynamic Programming",
+    "history": "Independent practice exercise",
+    "desc": "Find minimum cuts needed for palindrome partitioning of string s.",
+    "approach": "2D palindrome table preprocessing combined with 1D DP table for minimum cuts.",
+    "time": "O(N^2)",
+    "space": "O(N^2)",
+    "leetcode": "https://leetcode.com/problems/palindrome-partitioning-ii/",
+    "lcName": "LeetCode 132: Palindrome Partitioning II",
+    "platform": "LeetCode",
+    "example": "aab → 1 because aa and b are both palindromes. A palindrome needs no cuts."
+  },
+  {
+    "id": 83,
+    "title": "Trapping Rain Water",
+    "difficulty": "Hard",
+    "roles": [
+      "SP"
+    ],
+    "topic": "Two Pointers & Sliding Window",
+    "history": "Independent practice exercise",
+    "desc": "Compute trapped rainwater given N height lines.",
+    "approach": "Two pointers inward scan.",
+    "time": "O(N)",
+    "space": "O(1)",
+    "leetcode": "https://leetcode.com/problems/trapping-rain-water/",
+    "lcName": "LeetCode 42: Trapping Rain Water",
+    "platform": "LeetCode",
+    "example": "[3,0,2,0,4] → 7 units. The inner positions hold 3,1,3 units."
+  },
+  {
+    "id": 84,
+    "title": "Split Array Largest Sum",
+    "difficulty": "Hard",
+    "roles": [
+      "SP"
+    ],
+    "topic": "Greedy & Searching",
+    "history": "Independent practice exercise",
+    "desc": "Partition array into K contiguous subarrays minimizing max sum.",
+    "approach": "Binary search over max sum answer range with greedy validator.",
+    "time": "O(N log(sum+2))",
+    "space": "O(1)",
+    "leetcode": "https://leetcode.com/problems/split-array-largest-sum/",
+    "lcName": "LeetCode 410: Split Array Largest Sum",
+    "platform": "LeetCode"
+  },
+  {
+    "id": 85,
+    "title": "Reverse Nodes in k-Group",
+    "difficulty": "Hard",
+    "roles": [
+      "SP"
+    ],
+    "topic": "Two Pointers & Sliding Window",
+    "history": "Independent practice exercise",
+    "desc": "Reverse nodes of linked list in blocks of K.",
+    "approach": "Iterative sublist reversal in k-blocks.",
+    "time": "O(N)",
+    "space": "O(1)",
+    "leetcode": "https://leetcode.com/problems/reverse-nodes-in-k-group/",
+    "lcName": "LeetCode 25: Reverse Nodes in k-Group",
+    "platform": "LeetCode",
+    "example": "1 → 2 → 3 → 4 → 5 with k=2 becomes 2 → 1 → 4 → 3 → 5. Keep an incomplete last block unchanged."
+  },
+  {
+    "id": 86,
+    "title": "Maximum Profit in Job Scheduling",
+    "difficulty": "Hard",
+    "roles": [
+      "SP"
+    ],
+    "topic": "Dynamic Programming",
+    "history": "Independent practice exercise",
+    "desc": "Find max profit from non-overlapping jobs.",
+    "approach": "Sort jobs by end time, DP + binary search.",
+    "time": "O(N log N)",
+    "space": "O(N)",
+    "leetcode": "https://leetcode.com/problems/maximum-profit-in-job-scheduling/",
+    "lcName": "LeetCode 1235: Max Profit Job Scheduling",
+    "platform": "LeetCode"
+  },
+  {
+    "id": 87,
+    "title": "Mountain Array Transformation (Minimum Removals)",
+    "difficulty": "Hard",
+    "roles": [
+      "SP"
+    ],
+    "topic": "Dynamic Programming",
+    "history": "Independent practice exercise",
+    "desc": "Find minimum removals to form a mountain array.",
+    "approach": "Compute LIS and LDS at every index.",
+    "time": "O(N log N)",
+    "space": "O(N)",
+    "leetcode": "https://leetcode.com/problems/minimum-number-of-removals-to-make-mountain-array/",
+    "lcName": "LeetCode 1671: Min Removals for Mountain Array",
+    "platform": "LeetCode",
+    "example": "[1,3,2,4] → 1 by removing 4. Require a strict rise and fall, both nonempty."
+  },
+  {
+    "id": 88,
+    "title": "Minimum Insertions to Make String Palindrome",
+    "difficulty": "Hard",
+    "roles": [
+      "SP"
+    ],
+    "topic": "Dynamic Programming",
+    "history": "Independent practice exercise",
+    "desc": "Find min insertions to transform string into palindrome.",
+    "approach": "Length - Longest Palindromic Subsequence.",
+    "time": "O(N^2)",
+    "space": "O(N^2)",
+    "leetcode": "https://leetcode.com/problems/minimum-insertion-steps-to-make-a-string-palindrome/",
+    "lcName": "LeetCode 1312: Min Insertions Palindrome",
+    "platform": "LeetCode",
+    "example": "abc → 2 by inserting b and a to form abcba. Characters may be inserted anywhere."
+  },
+  {
+    "id": 89,
+    "title": "Bitwise Increasing Subsequence",
+    "difficulty": "Hard",
+    "roles": [
+      "SP"
+    ],
+    "topic": "Bit Manipulation & Tries",
+    "history": "Independent practice exercise",
+    "desc": "Find the longest strictly increasing subsequence whose neighbors share a set bit. [1,2,3,5] gives 3.",
+    "approach": "Set each ending length to one. For each earlier smaller value with nonzero bitwise AND, try extending its best chain.",
+    "time": "O(n²)",
+    "space": "O(n)",
+    "leetcode": "",
+    "lcName": "InfyTrack exercise",
+    "platform": "InfyTrack"
+  },
+  {
+    "id": 90,
+    "title": "Minimum Inversions via XOR",
+    "difficulty": "Hard",
+    "roles": [
+      "SP"
+    ],
+    "topic": "Bit Manipulation & Tries",
+    "history": "Independent practice exercise",
+    "desc": "Choose one b-bit mask and XOR every b-bit unsigned value with it. Minimize pairs i below j with changed value i greater than changed value j. [2,1,3] gives 1.",
+    "approach": "Group by identical higher bits in original order. Count 10 and 01 pairs at this bit per group. Sum each orientation across groups and take the cheaper total per bit. Only the highest differing bit matters.",
+    "time": "O(nb)",
+    "space": "O(n)",
+    "leetcode": "",
+    "lcName": "InfyTrack exercise",
+    "platform": "InfyTrack"
+  },
+  {
+    "id": 91,
+    "title": "Binary Swaps and Bit Flips",
+    "difficulty": "Hard",
+    "roles": [
+      "SP"
+    ],
+    "topic": "Greedy & Searching",
+    "history": "Independent practice exercise",
+    "desc": "Minimize a binary string lexicographically with at most k adjacent swaps and one optional flip after swapping. 1100 with k=1 gives 0010.",
+    "approach": "Enumerate the final flip position or none. For each output position prefer the bit giving output zero. Pull its earliest remaining occurrence forward if affordable, otherwise consume the first bit. Track remaining positions with a Fenwick tree.",
+    "time": "O(n² log n)",
+    "space": "O(n)",
+    "leetcode": "",
+    "lcName": "InfyTrack exercise",
+    "platform": "InfyTrack"
+  },
+  {
+    "id": 92,
+    "title": "Road Terrain Transformation",
+    "difficulty": "Hard",
+    "roles": [
+      "SP"
+    ],
+    "topic": "Greedy & Searching",
+    "history": "Independent practice exercise",
+    "desc": "Raise individual heights by one per unit of budget k. Minimize the largest absolute neighbor difference. [1,5,1] with k=4 gives 2.",
+    "approach": "For bound d sweep forward raising each height to at least previous minus d, then backward symmetrically. These necessary raises suffice. Binary search d from 0 to the original maximum gap H.",
+    "time": "O(n log(H+2))",
+    "space": "O(n)",
+    "leetcode": "",
+    "lcName": "InfyTrack exercise",
+    "platform": "InfyTrack"
+  },
+  {
+    "id": 93,
+    "title": "Heroes vs Villains",
+    "difficulty": "Hard",
+    "roles": [
+      "SP"
+    ],
+    "topic": "Greedy & Searching",
+    "history": "Independent practice exercise",
+    "desc": "Match each hero and villain at most once with absolute strength gap at most k. Maximize matches. [2,7] and [3,4] with k=1 gives 1.",
+    "approach": "Sort both lists. Match compatible smallest values, otherwise discard the smaller value since later opponents are even further away.",
+    "time": "O((n+m) log(n+m))",
+    "space": "O(n+m)",
+    "leetcode": "",
+    "lcName": "InfyTrack exercise",
+    "platform": "InfyTrack"
+  },
+  {
+    "id": 94,
+    "title": "Minimum Cost K-Partition",
+    "difficulty": "Hard",
+    "roles": [
+      "SP"
+    ],
+    "topic": "Dynamic Programming",
+    "history": "Independent practice exercise",
+    "desc": "Split n values into k nonempty contiguous parts. Each costs maximum minus minimum plus absolute endpoint difference. [1,3,4] with k=2 gives 2.",
+    "approach": "Let dp[j] store best cost covering j elements using the previous number of parts. Scan the last cut backward while updating min and max. Initialize only dp[0] to zero, others to infinity.",
+    "time": "O(kn²)",
+    "space": "O(n)",
+    "leetcode": "",
+    "lcName": "InfyTrack exercise",
+    "platform": "InfyTrack"
+  },
+  {
+    "id": 95,
+    "title": "Minimum Bitwise OR Sum",
+    "difficulty": "Hard",
+    "roles": [
+      "SP"
+    ],
+    "topic": "Bit Manipulation & Tries",
+    "history": "Independent practice exercise",
+    "desc": "Split nonnegative numbers into contiguous parts of length at most m. Minimize the sum of their bitwise ORs. [1,1,2], m=2 gives 3.",
+    "approach": "Set dp[0]=0. For each end extend the last part backward at most m places. Maintain its OR and add the optimal prefix cost before that part.",
+    "time": "O(nm)",
+    "space": "O(n)",
+    "leetcode": "",
+    "lcName": "InfyTrack exercise",
+    "platform": "InfyTrack"
+  },
+  {
+    "id": 96,
+    "title": "Prime Component Sizes",
+    "difficulty": "Hard",
+    "roles": [
+      "SP"
+    ],
+    "topic": "Trees & Graphs",
+    "history": "Independent practice exercise",
+    "desc": "A forest has n vertices. Count ways to remove exactly one edge so both pieces of its original tree have prime size. A chain of 4 gives 1.",
+    "approach": "Sieve primes to n. Root each tree and compute subtree sizes in postorder. An edge to a child of size s splits a tree of size t into s and t−s. Check both.",
+    "time": "O(n log log n)",
+    "space": "O(n)",
+    "leetcode": "",
+    "lcName": "InfyTrack exercise",
+    "platform": "InfyTrack"
+  },
+  {
+    "id": 97,
+    "title": "Nondecreasing MEX Partitions",
+    "difficulty": "Hard",
+    "roles": [
+      "SP"
+    ],
+    "topic": "Dynamic Programming",
+    "history": "Independent practice exercise",
+    "desc": "Maximize contiguous pieces covering a nonnegative array with nondecreasing MEX (smallest missing nonnegative integer). [0,1] gives 1.",
+    "approach": "Precompute segment MEX by extending each start with a frequency table. Store the best count for each prefix and last MEX. For every next segment try all previous MEX values at most its own. Seed empty prefix at MEX zero.",
+    "time": "O(n³)",
+    "space": "O(n²)",
+    "leetcode": "",
+    "lcName": "InfyTrack exercise",
+    "platform": "InfyTrack"
+  },
+  {
+    "id": 98,
+    "title": "Alternating GCD and LCM",
+    "difficulty": "Hard",
+    "roles": [
+      "SP"
+    ],
+    "topic": "Math & Number Theory",
+    "history": "Independent practice exercise",
+    "desc": "Count arrays of length n ≥ 1 over 1 to m modulo 1000000007. Require gcd above g on pair 1–2, lcm below L on 2–3, alternating thereafter. n=2,m=2,g=1 gives 1.",
+    "approach": "Initialize one way per ending value. For each new position test every ordered pair against the corresponding rule. Compute lcm by dividing by gcd before multiplying.",
+    "time": "O(nm² log(m+1))",
+    "space": "O(m)",
+    "leetcode": "",
+    "lcName": "InfyTrack exercise",
+    "platform": "InfyTrack"
+  },
+  {
+    "id": 99,
+    "title": "Dynamic Cyclic Graph Paths",
+    "difficulty": "Hard",
+    "roles": [
+      "SP"
+    ],
+    "topic": "Trees & Graphs",
+    "history": "Independent practice exercise",
+    "desc": "At step t starting at zero, u can move to v if A[u][(v+t) mod n] is 1. Count walks from 0 to n−1 in k steps mod 1000000007. For a 2×2 identity matrix and k=2 return 1.",
+    "approach": "Keep two arrays of node counts. Seed node zero with one. For each step add current counts along all allowed moves into a fresh zeroed array.",
+    "time": "O(kn²)",
+    "space": "O(n)",
+    "leetcode": "",
+    "lcName": "InfyTrack exercise",
+    "platform": "InfyTrack"
+  },
+  {
+    "id": 100,
+    "title": "LFU (Least Frequently Used) Cache Implementation",
+    "difficulty": "Hard",
+    "roles": [
+      "SP"
+    ],
+    "topic": "Arrays & Hashing",
+    "history": "Independent practice exercise",
+    "desc": "Construct LFU cache supporting O(1) get and put operations.",
+    "approach": "Two hash maps: key to node/frequency, and frequency to doubly linked list.",
+    "time": "O(1)",
+    "space": "O(Capacity)",
+    "leetcode": "https://leetcode.com/problems/lfu-cache/",
+    "lcName": "LeetCode 460: LFU Cache",
+    "platform": "LeetCode",
+    "example": "Capacity 2. Insert A and B, read A twice, insert C. Evict B. Break frequency ties by least recent use."
+  },
+  {
+    "id": 101,
+    "title": "Alien Dictionary (Topological Sort in Directed Graph)",
+    "difficulty": "Hard",
+    "roles": [
+      "SP"
+    ],
+    "topic": "Trees & Graphs",
+    "history": "Independent practice exercise",
+    "desc": "Given sorted dictionary of alien language, find character order.",
+    "approach": "Build directed graph of character order, run Kahn's Topological Sort.",
+    "time": "O(total input length + V + E)",
+    "space": "O(V + E)",
+    "leetcode": "https://www.geeksforgeeks.org/problems/alien-dictionary/1",
+    "lcName": "GeeksforGeeks: Alien Dictionary",
+    "platform": "GeeksforGeeks",
+    "example": "[ba,bc,ac] implies a before c and b before a, so bac is valid. Reject cycles and a longer word before its exact prefix."
+  },
+  {
+    "id": 102,
+    "title": "Merge k Sorted Lists",
+    "difficulty": "Hard",
+    "roles": [
+      "SP"
+    ],
+    "topic": "Trees & Graphs",
+    "history": "Independent practice exercise",
+    "desc": "Merge k sorted linked lists into one sorted list.",
+    "approach": "Min-heap storing current node heads.",
+    "time": "O(N log k)",
+    "space": "O(k)",
+    "leetcode": "https://leetcode.com/problems/merge-k-sorted-lists/",
+    "lcName": "LeetCode 23: Merge k Sorted Lists",
+    "platform": "LeetCode",
+    "example": "[1,4], [2,3] and [] → [1,2,3,4]. Include every duplicate node."
+  },
+  {
+    "id": 103,
+    "title": "Serialize and Deserialize Binary Tree",
+    "difficulty": "Hard",
+    "roles": [
+      "SP"
+    ],
+    "topic": "Trees & Graphs",
+    "history": "Independent practice exercise",
+    "desc": "Design algorithm to serialize binary tree to string and deserialize back.",
+    "approach": "Preorder DFS with null delimiters.",
+    "time": "O(N)",
+    "space": "O(N)",
+    "leetcode": "https://leetcode.com/problems/serialize-and-deserialize-binary-tree/",
+    "lcName": "LeetCode 297: Serialize/Deserialize Binary Tree",
+    "platform": "LeetCode",
+    "example": "Root 1 with only a right child 2 can be encoded as 1,#,2,#,# in preorder. Verify reconstruction preserves missing children."
+  },
+  {
+    "id": 104,
+    "title": "Sliding Window Maximum",
+    "difficulty": "Hard",
+    "roles": [
+      "SP"
+    ],
+    "topic": "Two Pointers & Sliding Window",
+    "history": "Independent practice exercise",
+    "desc": "Find maximum in each sliding window of size K.",
+    "approach": "Monotonic deque storing indices in decreasing order.",
+    "time": "O(N)",
+    "space": "O(K)",
+    "leetcode": "https://leetcode.com/problems/sliding-window-maximum/",
+    "lcName": "LeetCode 239: Sliding Window Maximum",
+    "platform": "LeetCode"
+  },
+  {
+    "id": 105,
+    "title": "Shortest Path in Grid with Obstacles Elimination",
+    "difficulty": "Hard",
+    "roles": [
+      "SP"
+    ],
+    "topic": "Trees & Graphs",
+    "history": "Independent practice exercise",
+    "desc": "Find shortest path from (0,0) to (m-1,n-1) with budget k obstacle eliminations.",
+    "approach": "3D BFS tracking (r, c, remaining_k).",
+    "time": "O(M × N × (K+1))",
+    "space": "O(M × N × (K+1))",
+    "leetcode": "https://leetcode.com/problems/shortest-path-in-a-grid-with-obstacles-elimination/",
+    "lcName": "LeetCode 1293: Shortest Path with Obstacles",
+    "platform": "LeetCode"
+  }
+]
