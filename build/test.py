@@ -24,7 +24,7 @@ for u in urls:
  json.loads(re.search('application/ld\\+json">(.*?)</script>',s)[1])
  for path in re.findall('href="(/.*?)"',s):
   target=urlparse(path).path
-  assert target in urls or target in ['/portal','/mark.svg','/site.css'],target
+  assert target in urls or target in ['/portal','/mark.svg','/site.css','/dashboard.css'],target
   links.add(target)
 assert not set(urls)-links
 with sync_playwright() as pw:
@@ -33,7 +33,14 @@ with sync_playwright() as pw:
  p.set_default_timeout(3000)
  errors=[]
  p.on('pageerror',lambda err:errors.append(str(err)))
+ p.route('https://**/*',lambda r:r.abort())
  p.goto(base+'/')
+ p.get_by_text("Continue as guest",exact=False).click()
+ assert p.locator("#questionGrid>div").count()==105
+ p.locator("#questionGrid button").first.click()
+ assert p.inner_text("#navProgressCount")=="1 Solved"
+ p.locator("#questionGrid button").first.click()
+ p.evaluate("window.scrollTo({top:0,behavior:'instant'})")
  p.screenshot(path='/tmp/desktop.png')
  p.set_viewport_size({'width':390,'height':844})
  p.screenshot(path='/tmp/mobile.png')

@@ -27,7 +27,7 @@ def page(path,title,desc,html,kind='WebPage'):
 <title>{e(tag)}</title><meta name="description" content="{e(desc)}"><link rel="canonical" href="{url}">
 <meta property="og:title" content="{e(tag)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{url}"><meta property="og:type" content="website"><meta property="og:image" content="{base}/cover.png"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/mark.svg"><link rel="stylesheet" href="/site.css"><script defer src="/site.js"></script><script type="application/ld+json">{json.dumps(schema)}</script></head>
-<body><a class="skip" href="#main">Skip to content</a><header><div class="wrap bar"><a class="brand" href="/"><img src="/mark.svg" width="33" height="33" alt="">InfyTrack</a><nav>{menu}</nav><a class="profile" href="/portal">Student portal →</a></div></header>
+<body><a class="skip" href="#main">Skip to content</a><header><div class="wrap bar"><a class="brand" href="/"><img src="/mark.svg" width="28" height="28" alt=""><span>Infy<span style="color:#2563eb">Track</span></span></a><nav>{menu}</nav><a class="profile" href="/portal">Student portal →</a></div></header>
 <main id="main" class="wrap">{html}</main><footer><div class="wrap"><b>InfyTrack</b> · Independent student resource. Unaffiliated with Infosys.<br>Practice progress and notes stay in this browser. <a href="/portal">Existing cloud profiles</a> are separate. <a href="/guide">Sources &amp; scope</a></div></footer></body></html>''')
 def intro(tag,h,sub):
  return f'<div class="intro"><small>{tag}</small><h1>{e(h)}</h1><p>{e(sub)}</p></div>'
@@ -50,12 +50,7 @@ def cards():
   h+=f'<a class="card c{n}" href="{role(r)}"><div><svg width="24" height="24" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linejoin="round"><path d="{icon}"/></svg><span>→</span></div><strong>{short(r)}</strong><b>{name.split(" L")[0]}</b><p>{focus}</p></a>'
  return '<div class="cards">'+h+'</div>'
 page('/','Infosys Preparation for SE, DSE & SP L1, L2, L3','Study for Infosys SE, DSE and Specialist Programmer L1, L2 and L3 with 105 coding problems, timed mocks, aptitude quizzes and interview practice.',f'''
-<section class="hero"><img src="/summit.svg" alt=""><div><small><i></i> Infosys placement prep</small><h1>Prepare for Infosys.<br><span>One role at a time.</span></h1>
-<p>Choose a study path, solve coding problems and run a timed mock before your assessment.</p>
-<div class="actions">{link('#paths','Choose your path')}{link('/coding-problems','Explore 105 problems','plain')}</div></div></section>
-<section id="paths"><div class="line"><h2>Choose your role</h2><a href="/guide">Compare roles →</a></div>{cards()}</section>
-<section><div class="line"><h2>Practice picks</h2><a href="/coding-problems">All problems →</a></div>{rows([3,8,36,43,84])}</section>
-<div class="split"><article><small>Before the test</small><h2>How should I start?</h2><p>Try a worked problem without opening the solution. If you can explain why it works, mark it solved. Bookmark anything you want to retry.</p>{link('/aptitude','Take the skills quiz','plain')}</article><article><small>After the test</small><h2>Prepare for the interview</h2><p>Walk through a project, write a SQL query and defend a choice of algorithm. Compare your spoken answer with the discussion points.</p>{link('/interview','Practice interviews','plain')}</article></div>''')
+''')
 allroles=[(r,short(r)) for r in roles]
 page('/coding-problems','Infosys Coding Problems for SE, DSE and SP','Search 105 coding exercises by topic, role and difficulty. Review solution strategies, complexity and worked Python examples for Infosys preparation.',intro('Practice library','Coding problems','Search by title, platform or technique. Tick a problem when solved, or bookmark it to revisit.')+f'''
 <div class="tools"><input type="search" id="search" placeholder="Search problems, e.g. binary search" aria-label="Search problems">{select('role','All roles',allroles)}{select('topic','All topics',[(t,t) for t in sorted(set(q['topic'] for q in bank))])}{select('diff','Difficulty',[(d,d) for d in ['Easy','Medium','Hard']])}{select('status','All problems',[('saved','Bookmarked'),('done','Solved'),('todo','Unsolved'),('code','Python solutions')])}<button id="clear">Reset</button></div>
@@ -110,6 +105,10 @@ Path('sitemap.xml').write_text('<urlset xmlns="http://www.sitemaps.org/schemas/s
 Path('robots.txt').write_text('User-agent: *\nAllow: /\nSitemap: '+base+'/sitemap.xml\n')
 portal=Path('portal.html')
 s=portal.read_text()
-s=s[:s.index('const questionsData = ')]+ 'const questionsData = '+json.dumps([dict(q,leetcode=q['leetcode'] or prob(q['id'])) for q in bank],ensure_ascii=False,indent=2)+';\n        '+s[s.index('// end bank'):]
+s=s[:s.index('const questionsData = ')]+ 'const questionsData = '+json.dumps([dict(q,practice=prob(q["id"]),leetcode=q['leetcode'] or prob(q['id'])) for q in bank],ensure_ascii=False,indent=2)+';\n        '+s[s.index('// end bank'):]
 portal.write_text(s)
+home=Path('index.html')
+metadata=home.read_text().split('<title>')[1].split('</head>')[0]
+metadata=metadata.replace('<link rel="icon" href="/mark.svg"><link rel="stylesheet" href="/site.css"><script defer src="/site.js"></script>', '')
+home.write_text(s.replace('<meta name="robots" content="noindex">','').replace('<title>InfyTrack - Infosys Technical Recruitment Coding Intelligence Portal</title>', '<title>'+metadata))
 print(len(urls),'pages')

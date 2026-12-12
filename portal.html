@@ -9,29 +9,37 @@
     <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
 
-    <!-- Tailwind CSS CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="/dashboard.css">
     <!-- Chart.js CDN -->
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
     <!-- Font Awesome CDN for UI Icons -->
         <link rel="icon" type="image/svg+xml" href="/mark.svg">
 
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        infoblue: '#007cc3',
-                        infodark: '#002d62',
-                        amberlight: '#fef3c7',
-                        slatebg: '#f8fafc',
-                    }
-                }
-            }
-        }
-    </script>
+
     <style>
+        #overview h1{font-size:clamp(24px,4vw,36px);font-weight:800;letter-spacing:-.025em;line-height:1.12}
+        html {scroll-padding-top: 85px}
+        #authModal>div {max-height:95dvh;overflow:auto}
+        #guestSignIn {color:#1d4ed8;font-weight:700;font-size:12px}
+        header:has(#userProfileBadge:not(.hidden)) #guestSignIn {display:none}
+        @media(max-width:1199px){header nav,header div:has(> #navProgressCount){display:none!important}}
+        @media(max-width:680px){
+          header #tourHelpBtn,header div:has(> #headerTotalCount),header div:has(> p > #headerTotalCount){display:none}
+          header .h-16{height:auto;min-height:64px;flex-wrap:wrap;padding:8px 0;gap:8px}
+          header #aiToolsDropdownBtn{padding:8px;font-size:11px}
+          header #aiToolsDropdown{right:-58px}
+          header #userProfileBadge{padding:6px;font-size:10px}
+          header .space-x-3>:not([hidden])~:not([hidden]){margin-left:6px}
+          header .space-x-2.bg-blue-50{padding:5px 7px}
+          header .text-xl{font-size:17px}
+          #overview,#questions,#tracks,#analytics,#interview{padding:16px}
+          #overview .lg\:col-span-5{padding:11px}
+          #overview button{min-width:0;overflow-wrap:anywhere;padding:8px}
+          #overview .grid-cols-2 button i{display:none}
+          main,section,.grid>*{min-width:0;overflow-wrap:anywhere}
+        }
+
         .chart-container {
             position: relative;
             width: 100%;
@@ -139,7 +147,6 @@
                 </button>
             </div>
 
-            <a class="block text-blue-700 text-sm mb-4" href="/">← Study without signing in</a>
             <form id="signInForm" onsubmit="handleSignIn(event)" class="space-y-4 text-xs">
                 <div>
                     <label class="block font-semibold text-slate-700 mb-1">10-Character Registration Number</label>
@@ -202,11 +209,12 @@
                     <i class="fa-solid fa-user-check"></i>
                 </button>
             </form>
+            <button type="button" onclick="studyAsGuest()" class="w-full text-center text-xs font-bold text-blue-700 hover:underline">Continue as guest →</button>
         </div>
     </div>
 
     <!-- Header Navbar -->
-    <a class="block bg-emerald-900 text-white py-2 text-sm text-center" href="/">← InfyTrack study paths and timed mocks</a><header class="bg-white/90 backdrop-blur-md border-b border-slate-200 sticky top-0 z-30 shadow-sm">
+    <header class="bg-white/90 backdrop-blur-md border-b border-slate-200 sticky top-0 z-30 shadow-sm">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex justify-between h-16 items-center">
                 <!-- Left InfyTrack Brand & Logo -->
@@ -220,7 +228,7 @@
                         <span class="font-black text-xl text-slate-900 tracking-tight font-sans">Infy<span class="text-blue-600 font-extrabold">Track</span></span>
                     </div>
                     <div class="hidden sm:block border-l border-slate-200 pl-3">
-                        <h1 class="text-xs font-bold text-slate-900 leading-tight">2026 Coding Intelligence</h1>
+                        <div class="text-xs font-bold text-slate-900 leading-tight">2026 Coding Intelligence</div>
                         <p class="text-[11px] text-slate-500"><span id="headerTotalCount">105</span> Practice Questions</p>
                     </div>
                 </div>
@@ -276,7 +284,7 @@
                         </div>
                     </div>
 
-                    <!-- Candidate User Badge -->
+                    <button id="guestSignIn" onclick="showAuthModal()">Sign in</button>
                     <div id="userProfileBadge" class="hidden flex items-center gap-2 bg-slate-100 border border-slate-200 text-slate-800 text-xs px-2.5 py-1.5 rounded-xl">
                         <i class="fa-solid fa-id-card text-blue-600"></i>
                         <span id="navUserRegNo" class="font-mono font-bold">--</span>
@@ -304,9 +312,9 @@
                 <!-- Left 7 Columns: Title, Overview & Progress -->
                 <div class="lg:col-span-7 space-y-5">
                     <span class="inline-block bg-blue-500/20 text-blue-300 border border-blue-400/30 text-xs px-3 py-1 rounded-full uppercase font-semibold tracking-wider">INDEPENDENT PRACTICE</span>
-                    <h2 class="text-2xl sm:text-4xl font-extrabold tracking-tight">Infosys Technical Recruitment Coding Taxonomy</h2>
+                    <h1>Infosys Technical Recruitment Preparation</h1>
                     <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
-                        Comprehensive breakdown of coding problems, algorithmic patterns, platform constraints, and technical evaluation standards administered across Infosys hiring drives (SE, DSE, SP).
+                        Prepare for SE, DSE and Specialist Programmer L1, L2 and L3 with coding problems, timed practice and technical interviews.
                     </p>
 
                     <!-- Preparation Progress Bar -->
@@ -408,8 +416,29 @@
 
         <!-- Hiring Tracks Framework -->
         <section id="tracks" class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
-<h2 class="text-xl font-bold">Study paths</h2><p>Follow a three-week practice plan. Hiring criteria vary by drive.</p>
-<div class="flex gap-4 flex-wrap text-blue-700 mt-3"><a href="/infosys-se-preparation">SE</a><a href="/infosys-dse-preparation">DSE</a><a href="/infosys-sp-l1-preparation">SP L1</a><a href="/infosys-sp-l2-preparation">SP L2</a><a href="/infosys-sp-l3-preparation">SP L3</a></div></section>
+<h3 class="text-xl font-bold text-slate-900"><i class="fa-solid fa-sitemap text-blue-600 mr-2"></i>Assessment Structure &amp; Hiring Tracks</h3>
+<p class="text-slate-600 text-sm mt-1 mb-6">Choose a study plan. Check your invitation for the assessment format and eligibility.</p>
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-6"><div class="border border-slate-200 rounded-xl p-5 bg-slate-50 hover:border-blue-300 transition flex flex-col justify-between">
+ <div><span class="bg-blue-100 text-blue-800 text-xs font-bold px-2.5 py-1 rounded">Foundational Track</span>
+ <h4 class="text-lg font-bold text-slate-900 mt-3">Systems Engineer (SE)</h4>
+ <p class="text-sm text-emerald-700 font-semibold mb-4">3 weeks · 12 drills per plan</p>
+ <ul class="text-xs text-slate-600 space-y-2 mb-4"><li><i class="fa-solid fa-check text-blue-500 mr-2"></i>Quantitative aptitude and reasoning</li><li><i class="fa-solid fa-check text-blue-500 mr-2"></i>Pseudocode, arrays and strings</li><li><i class="fa-solid fa-check text-blue-500 mr-2"></i>SQL and core CS</li></ul></div>
+ <div class="pt-3 border-t border-slate-200 text-xs text-blue-700 font-bold flex gap-4"><a href="/infosys-se-preparation">SE study plan →</a></div></div>
+<div class="border border-slate-200 rounded-xl p-5 bg-slate-50 hover:border-blue-300 transition flex flex-col justify-between">
+ <div><span class="bg-emerald-100 text-emerald-800 text-xs font-bold px-2.5 py-1 rounded">Intermediate Track</span>
+ <h4 class="text-lg font-bold text-slate-900 mt-3">Digital Specialist Engineer (DSE)</h4>
+ <p class="text-sm text-emerald-700 font-semibold mb-4">3 weeks · 12 drills per plan</p>
+ <ul class="text-xs text-slate-600 space-y-2 mb-4"><li><i class="fa-solid fa-check text-blue-500 mr-2"></i>Hashing and sliding windows</li><li><i class="fa-solid fa-check text-blue-500 mr-2"></i>Greedy algorithms and search</li><li><i class="fa-solid fa-check text-blue-500 mr-2"></i>Dynamic programming</li></ul></div>
+ <div class="pt-3 border-t border-slate-200 text-xs text-blue-700 font-bold flex gap-4"><a href="/infosys-dse-preparation">DSE study plan →</a></div></div>
+<div class="border border-slate-200 rounded-xl p-5 bg-slate-50 hover:border-blue-300 transition flex flex-col justify-between">
+ <div><span class="bg-purple-100 text-purple-800 text-xs font-bold px-2.5 py-1 rounded">Advanced Track</span>
+ <h4 class="text-lg font-bold text-slate-900 mt-3">Specialist Programmer (SP)</h4>
+ <p class="text-sm text-emerald-700 font-semibold mb-4">3 weeks · 12 drills per plan</p>
+ <ul class="text-xs text-slate-600 space-y-2 mb-4"><li><i class="fa-solid fa-check text-blue-500 mr-2"></i>L1 · Recursion and graphs</li><li><i class="fa-solid fa-check text-blue-500 mr-2"></i>L2 · DP and optimization</li><li><i class="fa-solid fa-check text-blue-500 mr-2"></i>L3 · Bitwise logic and graph states</li></ul></div>
+ <div class="pt-3 border-t border-slate-200 text-xs text-blue-700 font-bold flex gap-4"><a href="/infosys-sp-l1-preparation">SP L1 →</a><a href="/infosys-sp-l2-preparation">SP L2 →</a><a href="/infosys-sp-l3-preparation">SP L3 →</a></div></div>
+</div>
+<div class="flex flex-wrap gap-4 mt-5 text-xs font-bold text-blue-700"><a href="/mock-tests">Timed mocks →</a><a href="/aptitude">Aptitude quiz →</a><a href="/interview">Interview practice →</a><a href="/coding-problems">All problems &amp; bookmarks →</a><a href="/guide">Hiring guide →</a></div>
+</section>
         <!-- Pattern Chart Section -->
         <section id="analytics" class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
             <div class="mb-6">
@@ -534,7 +563,7 @@
     <footer class="bg-slate-900 text-slate-400 py-8 border-t border-slate-800 text-xs text-center mt-auto relative z-10">
         <div class="max-w-7xl mx-auto px-4 flex flex-col md:flex-row justify-between items-center gap-4">
             <div class="text-left">
-                <p class="font-bold text-white mb-1">InfyTrack • Infosys Placement Practice & Dynamic AI Assistant</p>
+                <p class="font-bold text-white mb-1"><a href="/">InfyTrack</a> • Infosys Placement Practice & Dynamic AI Assistant</p>
                 <p class="text-slate-500 text-[11px]">Independent preparation resource. Check your invitation for assessment rules.</p>
             </div>
 
@@ -1200,7 +1229,8 @@
     "space": "O(1)",
     "leetcode": "https://www.geeksforgeeks.org/problems/reverse-an-array/1",
     "lcName": "GeeksforGeeks: Reverse an Array",
-    "platform": "GeeksforGeeks"
+    "platform": "GeeksforGeeks",
+    "practice": "/problems/reverse-an-array"
   },
   {
     "id": 2,
@@ -1220,7 +1250,8 @@
     "leetcode": "https://leetcode.com/problems/valid-palindrome/",
     "lcName": "LeetCode 125: Valid Palindrome",
     "platform": "LeetCode",
-    "example": "A man, a plan, a canal: Panama → true. Skip spaces and punctuation before comparing."
+    "example": "A man, a plan, a canal: Panama → true. Skip spaces and punctuation before comparing.",
+    "practice": "/problems/check-palindrome-string"
   },
   {
     "id": 3,
@@ -1238,7 +1269,8 @@
     "space": "O(1)",
     "leetcode": "https://www.geeksforgeeks.org/problems/second-largest3735/1",
     "lcName": "GeeksforGeeks: Second Largest",
-    "platform": "GeeksforGeeks"
+    "platform": "GeeksforGeeks",
+    "practice": "/problems/second-largest-element-in-an-array"
   },
   {
     "id": 4,
@@ -1255,7 +1287,8 @@
     "space": "O(1)",
     "leetcode": "/problems/count-vowels-and-consonants",
     "lcName": "InfyTrack exercise",
-    "platform": "InfyTrack"
+    "platform": "InfyTrack",
+    "practice": "/problems/count-vowels-and-consonants"
   },
   {
     "id": 5,
@@ -1273,7 +1306,8 @@
     "space": "O(1)",
     "leetcode": "https://leetcode.com/problems/missing-number/",
     "lcName": "LeetCode 268",
-    "platform": "LeetCode"
+    "platform": "LeetCode",
+    "practice": "/problems/find-the-missing-number-0-to-n"
   },
   {
     "id": 6,
@@ -1292,7 +1326,8 @@
     "leetcode": "https://www.geeksforgeeks.org/problems/prime-number2314/1",
     "lcName": "GeeksforGeeks: Prime Number",
     "platform": "GeeksforGeeks",
-    "example": "49 → false. Check the square root itself since 7 × 7 = 49."
+    "example": "49 → false. Check the square root itself since 7 × 7 = 49.",
+    "practice": "/problems/check-if-a-number-is-prime"
   },
   {
     "id": 7,
@@ -1309,7 +1344,8 @@
     "space": "O(1)",
     "leetcode": "/problems/print-fibonacci-series-up-to-n-terms",
     "lcName": "InfyTrack exercise",
-    "platform": "InfyTrack"
+    "platform": "InfyTrack",
+    "practice": "/problems/print-fibonacci-series-up-to-n-terms"
   },
   {
     "id": 8,
@@ -1327,7 +1363,8 @@
     "space": "O(1)",
     "leetcode": "https://leetcode.com/problems/binary-search/",
     "lcName": "LeetCode 704: Binary Search",
-    "platform": "LeetCode"
+    "platform": "LeetCode",
+    "practice": "/problems/binary-search-in-a-sorted-array"
   },
   {
     "id": 9,
@@ -1346,7 +1383,8 @@
     "leetcode": "https://leetcode.com/problems/reverse-linked-list/",
     "lcName": "LeetCode 206: Reverse Linked List",
     "platform": "LeetCode",
-    "example": "2 → 5 → 7 becomes 7 → 5 → 2. Return the new head and terminate the old head with null."
+    "example": "2 → 5 → 7 becomes 7 → 5 → 2. Return the new head and terminate the old head with null.",
+    "practice": "/problems/reverse-a-singly-linked-list"
   },
   {
     "id": 10,
@@ -1365,7 +1403,8 @@
     "leetcode": "https://leetcode.com/problems/valid-anagram/",
     "lcName": "LeetCode 242: Valid Anagram",
     "platform": "LeetCode",
-    "example": "listen and silent → true. aab and abb → false because multiplicities differ."
+    "example": "listen and silent → true. aab and abb → false because multiplicities differ.",
+    "practice": "/problems/check-if-two-strings-are-anagrams"
   },
   {
     "id": 11,
@@ -1384,7 +1423,8 @@
     "leetcode": "https://leetcode.com/problems/find-all-duplicates-in-an-array/",
     "lcName": "LeetCode 442: Find All Duplicates",
     "platform": "LeetCode",
-    "example": "[4,3,2,7,8,2,3,1] → [2,3] in either order. You may modify the array."
+    "example": "[4,3,2,7,8,2,3,1] → [2,3] in either order. You may modify the array.",
+    "practice": "/problems/find-all-duplicates-in-an-array"
   },
   {
     "id": 12,
@@ -1403,7 +1443,8 @@
     "leetcode": "https://leetcode.com/problems/rotate-array/",
     "lcName": "LeetCode 189: Rotate Array",
     "platform": "LeetCode",
-    "example": "[1,2,3,4,5] with k=7 → [4,5,1,2,3]. Two full rotations would also restore the starting order."
+    "example": "[1,2,3,4,5] with k=7 → [4,5,1,2,3]. Two full rotations would also restore the starting order.",
+    "practice": "/problems/rotate-array-by-k-steps"
   },
   {
     "id": 13,
@@ -1422,7 +1463,8 @@
     "leetcode": "https://leetcode.com/problems/matrix-diagonal-sum/",
     "lcName": "LeetCode 1572: Matrix Diagonal Sum",
     "platform": "LeetCode",
-    "example": "[[1,2,3],[4,5,6],[7,8,9]] → 25. Count the center only once."
+    "example": "[[1,2,3],[4,5,6],[7,8,9]] → 25. Count the center only once.",
+    "practice": "/problems/matrix-diagonal-sum"
   },
   {
     "id": 14,
@@ -1440,7 +1482,8 @@
     "leetcode": "https://www.geeksforgeeks.org/problems/bubble-sort/1",
     "lcName": "GeeksforGeeks: Bubble Sort",
     "platform": "GeeksforGeeks",
-    "example": "[4,1,3] → [1,3,4]. After the first left-to-right pass the largest item is already last."
+    "example": "[4,1,3] → [1,3,4]. After the first left-to-right pass the largest item is already last.",
+    "practice": "/problems/implementation-of-bubble-sort"
   },
   {
     "id": 15,
@@ -1459,7 +1502,8 @@
     "leetcode": "https://leetcode.com/problems/power-of-two/",
     "lcName": "LeetCode 231: Power of Two",
     "platform": "LeetCode",
-    "example": "16 → true. 18 → false. Remember that 1 is two raised to zero."
+    "example": "16 → true. 18 → false. Remember that 1 is two raised to zero.",
+    "practice": "/problems/check-if-a-number-is-a-power-of-two"
   },
   {
     "id": 16,
@@ -1478,7 +1522,8 @@
     "leetcode": "https://leetcode.com/problems/intersection-of-two-arrays/",
     "lcName": "LeetCode 349: Intersection of Two Arrays",
     "platform": "LeetCode",
-    "example": "[1,2,2] and [2,2,3] → [2]. Return each shared value once."
+    "example": "[1,2,2] and [2,2,3] → [2]. Return each shared value once.",
+    "practice": "/problems/intersection-of-two-arrays"
   },
   {
     "id": 17,
@@ -1496,7 +1541,8 @@
     "leetcode": "https://leetcode.com/problems/contains-duplicate/",
     "lcName": "LeetCode 217: Contains Duplicate",
     "platform": "LeetCode",
-    "example": "[5,1,5] → true. [5,1] → false."
+    "example": "[5,1,5] → true. [5,1] → false.",
+    "practice": "/problems/contains-duplicate"
   },
   {
     "id": 18,
@@ -1515,7 +1561,8 @@
     "leetcode": "https://leetcode.com/problems/maximum-ascending-subarray-sum/",
     "lcName": "LeetCode 1800: Max Ascending Subarray",
     "platform": "LeetCode",
-    "example": "[3,4,2,9] → 11 from [2,9]. Adjacent values must increase strictly."
+    "example": "[3,4,2,9] → 11 from [2,9]. Adjacent values must increase strictly.",
+    "practice": "/problems/maximum-ascending-subarray-sum"
   },
   {
     "id": 19,
@@ -1533,7 +1580,8 @@
     "leetcode": "https://leetcode.com/problems/length-of-last-word/",
     "lcName": "LeetCode 58: Length of Last Word",
     "platform": "LeetCode",
-    "example": "\"go home  \" → 4. Trailing spaces do not count toward the length."
+    "example": "\"go home  \" → 4. Trailing spaces do not count toward the length.",
+    "practice": "/problems/length-of-last-word"
   },
   {
     "id": 20,
@@ -1552,7 +1600,8 @@
     "leetcode": "https://leetcode.com/problems/valid-perfect-square/",
     "lcName": "LeetCode 367: Valid Perfect Square",
     "platform": "LeetCode",
-    "example": "81 → true and 82 → false. Use integer comparisons."
+    "example": "81 → true and 82 → false. Use integer comparisons.",
+    "practice": "/problems/valid-perfect-square"
   },
   {
     "id": 21,
@@ -1571,7 +1620,8 @@
     "leetcode": "https://leetcode.com/problems/merge-sorted-array/",
     "lcName": "LeetCode 88: Merge Sorted Array",
     "platform": "LeetCode",
-    "example": "[1,4,0,0] with two valid items and [2,5] becomes [1,2,4,5]. The final slots are reserved space."
+    "example": "[1,4,0,0] with two valid items and [2,5] becomes [1,2,4,5]. The final slots are reserved space.",
+    "practice": "/problems/merge-sorted-array"
   },
   {
     "id": 22,
@@ -1589,7 +1639,8 @@
     "leetcode": "https://www.geeksforgeeks.org/problems/square-root/1",
     "lcName": "GeeksforGeeks: Square Root",
     "platform": "GeeksforGeeks",
-    "example": "15 → 3 because 3² ≤ 15 and 4² > 15. Accept any nonnegative integer."
+    "example": "15 → 3 because 3² ≤ 15 and 4² > 15. Accept any nonnegative integer.",
+    "practice": "/problems/square-root-of-integer"
   },
   {
     "id": 23,
@@ -1608,7 +1659,8 @@
     "leetcode": "https://leetcode.com/problems/majority-element/",
     "lcName": "LeetCode 169: Majority Element",
     "platform": "LeetCode",
-    "example": "[2,1,2,2,1] → 2. It occupies three of five positions."
+    "example": "[2,1,2,2,1] → 2. It occupies three of five positions.",
+    "practice": "/problems/majority-element"
   },
   {
     "id": 24,
@@ -1627,7 +1679,8 @@
     "leetcode": "https://leetcode.com/problems/climbing-stairs/",
     "lcName": "LeetCode 70: Climbing Stairs",
     "platform": "LeetCode",
-    "example": "For 4 stairs, take steps of size 1 or 2. There are 5 ordered routes, including 1+2+1."
+    "example": "For 4 stairs, take steps of size 1 or 2. There are 5 ordered routes, including 1+2+1.",
+    "practice": "/problems/climbing-stairs"
   },
   {
     "id": 25,
@@ -1645,7 +1698,8 @@
     "space": "O(1)",
     "leetcode": "https://leetcode.com/problems/single-number/",
     "lcName": "LeetCode 136: Single Number",
-    "platform": "LeetCode"
+    "platform": "LeetCode",
+    "practice": "/problems/single-number"
   },
   {
     "id": 26,
@@ -1664,7 +1718,8 @@
     "leetcode": "https://leetcode.com/problems/pascals-triangle/",
     "lcName": "LeetCode 118: Pascal's Triangle",
     "platform": "LeetCode",
-    "example": "4 rows → [[1],[1,1],[1,2,1],[1,3,3,1]]. Each row starts and ends with 1."
+    "example": "4 rows → [[1],[1,1],[1,2,1],[1,3,3,1]]. Each row starts and ends with 1.",
+    "practice": "/problems/pascal-s-triangle"
   },
   {
     "id": 27,
@@ -1682,7 +1737,8 @@
     "leetcode": "https://leetcode.com/problems/remove-duplicates-from-sorted-array/",
     "lcName": "LeetCode 26: Remove Duplicates from Sorted Array",
     "platform": "LeetCode",
-    "example": "[1,1,2,2,3] → 3. The first three positions must contain 1,2,3. Ignore the suffix."
+    "example": "[1,1,2,2,3] → 3. The first three positions must contain 1,2,3. Ignore the suffix.",
+    "practice": "/problems/remove-duplicates-from-sorted-array"
   },
   {
     "id": 28,
@@ -1700,7 +1756,8 @@
     "space": "O(1)",
     "leetcode": "https://leetcode.com/problems/maximum-subarray/",
     "lcName": "LeetCode 53: Maximum Subarray",
-    "platform": "LeetCode"
+    "platform": "LeetCode",
+    "practice": "/problems/maximum-subarray-kadane-s-algorithm"
   },
   {
     "id": 29,
@@ -1719,7 +1776,8 @@
     "leetcode": "https://leetcode.com/problems/symmetric-tree/",
     "lcName": "LeetCode 101: Symmetric Tree",
     "platform": "LeetCode",
-    "example": "[1,2,2,3,4,4,3] in level order → true. Compare outer children with each other first."
+    "example": "[1,2,2,3,4,4,3] in level order → true. Compare outer children with each other first.",
+    "practice": "/problems/symmetric-tree"
   },
   {
     "id": 30,
@@ -1737,7 +1795,8 @@
     "leetcode": "https://leetcode.com/problems/maximum-depth-of-binary-tree/",
     "lcName": "LeetCode 104: Max Depth of Binary Tree",
     "platform": "LeetCode",
-    "example": "A root with one leaf child → 2. An empty tree has depth 0."
+    "example": "A root with one leaf child → 2. An empty tree has depth 0.",
+    "practice": "/problems/maximum-depth-of-binary-tree"
   },
   {
     "id": 31,
@@ -1756,7 +1815,8 @@
     "leetcode": "https://leetcode.com/problems/best-time-to-buy-and-sell-stock/",
     "lcName": "LeetCode 121: Buy and Sell Stock",
     "platform": "LeetCode",
-    "example": "[7,1,5,3,6,4] → 5. Buy at 1 and sell later at 6. Return zero if no trade helps."
+    "example": "[7,1,5,3,6,4] → 5. Buy at 1 and sell later at 6. Return zero if no trade helps.",
+    "practice": "/problems/best-time-to-buy-and-sell-stock"
   },
   {
     "id": 32,
@@ -1774,7 +1834,8 @@
     "leetcode": "https://leetcode.com/problems/move-zeroes/",
     "lcName": "LeetCode 283: Move Zeroes",
     "platform": "LeetCode",
-    "example": "[0,1,0,3,12] → [1,3,12,0,0]. Preserve the relative order of nonzero items."
+    "example": "[0,1,0,3,12] → [1,3,12,0,0]. Preserve the relative order of nonzero items.",
+    "practice": "/problems/move-zeroes"
   },
   {
     "id": 33,
@@ -1793,7 +1854,8 @@
     "leetcode": "https://www.geeksforgeeks.org/problems/missing-number-in-array1416/1",
     "lcName": "GeeksforGeeks: Missing Number",
     "platform": "GeeksforGeeks",
-    "example": "[1,2,4,5] → 3. The upper bound is the array length plus one."
+    "example": "[1,2,4,5] → 3. The upper bound is the array length plus one.",
+    "practice": "/problems/missing-number-in-array"
   },
   {
     "id": 34,
@@ -1812,7 +1874,8 @@
     "leetcode": "https://leetcode.com/problems/valid-parentheses/",
     "lcName": "LeetCode 20: Valid Parentheses",
     "platform": "LeetCode",
-    "example": "([{}]) → true but ([)] → false. Every closing bracket must match the latest unclosed opener."
+    "example": "([{}]) → true but ([)] → false. Every closing bracket must match the latest unclosed opener.",
+    "practice": "/problems/valid-parentheses"
   },
   {
     "id": 35,
@@ -1831,7 +1894,8 @@
     "leetcode": "https://leetcode.com/problems/linked-list-cycle/",
     "lcName": "LeetCode 141: Linked List Cycle",
     "platform": "LeetCode",
-    "example": "If the last node points back to the second node, return true. Equal values alone do not form a cycle."
+    "example": "If the last node points back to the second node, return true. Equal values alone do not form a cycle.",
+    "practice": "/problems/linked-list-cycle"
   },
   {
     "id": 36,
@@ -1849,7 +1913,8 @@
     "space": "O(min(N, Alphabet))",
     "leetcode": "https://leetcode.com/problems/longest-substring-without-repeating-characters/",
     "lcName": "LeetCode 3: Longest Substring",
-    "platform": "LeetCode"
+    "platform": "LeetCode",
+    "practice": "/problems/longest-substring-without-repeating-characters"
   },
   {
     "id": 37,
@@ -1868,7 +1933,8 @@
     "leetcode": "https://leetcode.com/problems/next-permutation/",
     "lcName": "LeetCode 31: Next Permutation",
     "platform": "LeetCode",
-    "example": "[1,3,2] → [2,1,3]. Wrap [3,2,1] to [1,2,3]."
+    "example": "[1,3,2] → [2,1,3]. Wrap [3,2,1] to [1,2,3].",
+    "practice": "/problems/next-permutation"
   },
   {
     "id": 38,
@@ -1887,7 +1953,8 @@
     "leetcode": "https://leetcode.com/problems/maximum-product-subarray/",
     "lcName": "LeetCode 152: Max Product Subarray",
     "platform": "LeetCode",
-    "example": "[−2,3,−4] → 24. Two negatives can turn a running minimum into a maximum."
+    "example": "[−2,3,−4] → 24. Two negatives can turn a running minimum into a maximum.",
+    "practice": "/problems/maximum-product-subarray"
   },
   {
     "id": 39,
@@ -1906,7 +1973,8 @@
     "leetcode": "https://leetcode.com/problems/container-with-most-water/",
     "lcName": "LeetCode 11: Container With Most Water",
     "platform": "LeetCode",
-    "example": "[1,8,6,2,5,4,8,3,7] → 49 using heights 8 and 7 seven positions apart."
+    "example": "[1,8,6,2,5,4,8,3,7] → 49 using heights 8 and 7 seven positions apart.",
+    "practice": "/problems/container-with-most-water"
   },
   {
     "id": 40,
@@ -1925,7 +1993,8 @@
     "leetcode": "https://leetcode.com/problems/3sum/",
     "lcName": "LeetCode 15: 3Sum",
     "platform": "LeetCode",
-    "example": "[−1,0,1,2,−1,−4] → [−1,−1,2] and [−1,0,1]. Use three distinct indices."
+    "example": "[−1,0,1,2,−1,−4] → [−1,−1,2] and [−1,0,1]. Use three distinct indices.",
+    "practice": "/problems/3sum"
   },
   {
     "id": 41,
@@ -1944,7 +2013,8 @@
     "leetcode": "https://leetcode.com/problems/word-search/",
     "lcName": "LeetCode 79: Word Search",
     "platform": "LeetCode",
-    "example": "Grid AB / CD supports ABD but not ABA. Move vertically or horizontally without revisiting a cell."
+    "example": "Grid AB / CD supports ABD but not ABA. Move vertically or horizontally without revisiting a cell.",
+    "practice": "/problems/word-search"
   },
   {
     "id": 42,
@@ -1962,7 +2032,8 @@
     "space": "O(Amount)",
     "leetcode": "https://leetcode.com/problems/coin-change-ii/",
     "lcName": "LeetCode 518: Coin Change II",
-    "platform": "LeetCode"
+    "platform": "LeetCode",
+    "practice": "/problems/coin-change-ii-combination-count"
   },
   {
     "id": 43,
@@ -1979,7 +2050,8 @@
     "space": "O(V + E)",
     "leetcode": "https://leetcode.com/problems/course-schedule/",
     "lcName": "LeetCode 207: Course Schedule",
-    "platform": "LeetCode"
+    "platform": "LeetCode",
+    "practice": "/problems/course-schedule-cycle-detection-in-directed-graph"
   },
   {
     "id": 44,
@@ -1997,7 +2069,8 @@
     "leetcode": "https://leetcode.com/problems/find-peak-element/",
     "lcName": "LeetCode 162: Find Peak Element",
     "platform": "LeetCode",
-    "example": "[1,4,2,3] → index 1 or 3. Assume unequal adjacent values and imaginary negative infinity beyond each end."
+    "example": "[1,4,2,3] → index 1 or 3. Assume unequal adjacent values and imaginary negative infinity beyond each end.",
+    "practice": "/problems/find-peak-element"
   },
   {
     "id": 45,
@@ -2016,7 +2089,8 @@
     "leetcode": "https://leetcode.com/problems/house-robber/",
     "lcName": "LeetCode 198: House Robber",
     "platform": "LeetCode",
-    "example": "[2,7,9,3,1] → 12 by selecting 2,9,1. Houses form a line."
+    "example": "[2,7,9,3,1] → 12 by selecting 2,9,1. Houses form a line.",
+    "practice": "/problems/house-robber"
   },
   {
     "id": 46,
@@ -2035,7 +2109,8 @@
     "leetcode": "https://leetcode.com/problems/sort-colors/",
     "lcName": "LeetCode 75: Sort Colors",
     "platform": "LeetCode",
-    "example": "[2,0,2,1,1,0] → [0,0,1,1,2,2]. Use constant extra space."
+    "example": "[2,0,2,1,1,0] → [0,0,1,1,2,2]. Use constant extra space.",
+    "practice": "/problems/sort-colors-dutch-national-flag"
   },
   {
     "id": 47,
@@ -2054,7 +2129,8 @@
     "leetcode": "https://leetcode.com/problems/top-k-frequent-elements/",
     "lcName": "LeetCode 347: Top K Frequent Elements",
     "platform": "LeetCode",
-    "example": "[3,3,3,1,1,2] with k=2 → [3,1] in either order. Assume a unique top set."
+    "example": "[3,3,3,1,1,2] with k=2 → [3,1] in either order. Assume a unique top set.",
+    "practice": "/problems/top-k-frequent-elements"
   },
   {
     "id": 48,
@@ -2073,7 +2149,8 @@
     "leetcode": "https://leetcode.com/problems/search-in-rotated-sorted-array/",
     "lcName": "LeetCode 33: Search in Rotated Sorted Array",
     "platform": "LeetCode",
-    "example": "[4,5,6,1,2,3] and target 2 → index 4. Assume distinct values. Return −1 on a miss."
+    "example": "[4,5,6,1,2,3] and target 2 → index 4. Assume distinct values. Return −1 on a miss.",
+    "practice": "/problems/search-in-rotated-sorted-array"
   },
   {
     "id": 49,
@@ -2092,7 +2169,8 @@
     "leetcode": "https://leetcode.com/problems/rotting-oranges/",
     "lcName": "LeetCode 994: Rotting Oranges",
     "platform": "LeetCode",
-    "example": "[[2,1],[0,1]] → 2 minutes. Every minute a rotten orange (2) infects adjacent fresh oranges (1) in four directions. Empty cells (0) block spread. Return −1 if any stay fresh."
+    "example": "[[2,1],[0,1]] → 2 minutes. Every minute a rotten orange (2) infects adjacent fresh oranges (1) in four directions. Empty cells (0) block spread. Return −1 if any stay fresh.",
+    "practice": "/problems/rotting-oranges"
   },
   {
     "id": 50,
@@ -2111,7 +2189,8 @@
     "leetcode": "https://leetcode.com/problems/binary-tree-zigzag-level-order-traversal/",
     "lcName": "LeetCode 103: Zigzag Level Order Traversal",
     "platform": "LeetCode",
-    "example": "[1,2,3,4,5] in level order → [[1],[3,2],[4,5]]."
+    "example": "[1,2,3,4,5] in level order → [[1],[3,2],[4,5]].",
+    "practice": "/problems/binary-tree-zigzag-level-order-traversal"
   },
   {
     "id": 51,
@@ -2129,7 +2208,8 @@
     "leetcode": "https://leetcode.com/problems/min-stack/",
     "lcName": "LeetCode 155: Min Stack",
     "platform": "LeetCode",
-    "example": "Push 4, push 2, query minimum → 2. After popping, minimum → 4. Support duplicate minima."
+    "example": "Push 4, push 2, query minimum → 2. After popping, minimum → 4. Support duplicate minima.",
+    "practice": "/problems/min-stack-implementation"
   },
   {
     "id": 52,
@@ -2148,7 +2228,8 @@
     "leetcode": "https://leetcode.com/problems/subsets/",
     "lcName": "LeetCode 78: Subsets",
     "platform": "LeetCode",
-    "example": "[1,2] → [[],[1],[2],[1,2]]. Include the empty selection."
+    "example": "[1,2] → [[],[1],[2],[1,2]]. Include the empty selection.",
+    "practice": "/problems/subsets-power-set-generation"
   },
   {
     "id": 53,
@@ -2166,7 +2247,8 @@
     "leetcode": "https://leetcode.com/problems/group-anagrams/",
     "lcName": "LeetCode 49: Group Anagrams",
     "platform": "LeetCode",
-    "example": "[eat,tea,bat] → [[eat,tea],[bat]]. Group order does not matter."
+    "example": "[eat,tea,bat] → [[eat,tea],[bat]]. Group order does not matter.",
+    "practice": "/problems/group-anagrams"
   },
   {
     "id": 54,
@@ -2185,7 +2267,8 @@
     "leetcode": "https://leetcode.com/problems/combination-sum/",
     "lcName": "LeetCode 39: Combination Sum",
     "platform": "LeetCode",
-    "example": "Positive candidates [2,3,7] and target 7 → [[2,2,3],[7]]. Reordering a combination creates no new answer."
+    "example": "Positive candidates [2,3,7] and target 7 → [[2,2,3],[7]]. Reordering a combination creates no new answer.",
+    "practice": "/problems/combination-sum"
   },
   {
     "id": 55,
@@ -2204,7 +2287,8 @@
     "leetcode": "https://leetcode.com/problems/palindrome-linked-list/",
     "lcName": "LeetCode 234: Palindrome Linked List",
     "platform": "LeetCode",
-    "example": "1 → 2 → 1 returns true. Try an even-length list next."
+    "example": "1 → 2 → 1 returns true. Try an even-length list next.",
+    "practice": "/problems/palindrome-linked-list"
   },
   {
     "id": 56,
@@ -2223,7 +2307,8 @@
     "leetcode": "https://www.geeksforgeeks.org/problems/subset-sum-problem1611/1",
     "lcName": "GeeksforGeeks: Subset Sum Problem",
     "platform": "GeeksforGeeks",
-    "example": "[3,5,8] and target 6 → false. Each position can be used at most once."
+    "example": "[3,5,8] and target 6 → false. Each position can be used at most once.",
+    "practice": "/problems/subset-sum-problem"
   },
   {
     "id": 57,
@@ -2241,7 +2326,8 @@
     "leetcode": "https://leetcode.com/problems/implement-trie-prefix-tree/",
     "lcName": "LeetCode 208: Implement Trie",
     "platform": "LeetCode",
-    "example": "Insert cat. The prefix ca exists, but exact search for ca returns false. Use lowercase English words."
+    "example": "Insert cat. The prefix ca exists, but exact search for ca returns false. Use lowercase English words.",
+    "practice": "/problems/implement-trie-prefix-tree"
   },
   {
     "id": 58,
@@ -2259,7 +2345,8 @@
     "leetcode": "https://leetcode.com/problems/lru-cache/",
     "lcName": "LeetCode 146: LRU Cache",
     "platform": "LeetCode",
-    "example": "Capacity 2. Insert A and B, read A, then insert C. Evict B because its last use is oldest."
+    "example": "Capacity 2. Insert A and B, read A, then insert C. Evict B because its last use is oldest.",
+    "practice": "/problems/lru-cache-design"
   },
   {
     "id": 59,
@@ -2277,7 +2364,8 @@
     "leetcode": "https://www.geeksforgeeks.org/problems/reverse-a-stack/1",
     "lcName": "GeeksforGeeks: Reverse a Stack",
     "platform": "GeeksforGeeks",
-    "example": "Stack [1,2,3] with top 3 becomes [3,2,1] with top 1. Use recursion and ordinary stack operations."
+    "example": "Stack [1,2,3] with top 3 becomes [3,2,1] with top 1. Use recursion and ordinary stack operations.",
+    "practice": "/problems/reverse-stack-using-recursion"
   },
   {
     "id": 60,
@@ -2295,7 +2383,8 @@
     "space": "O(n)",
     "leetcode": "/problems/rpg-monster-defeat",
     "lcName": "InfyTrack exercise",
-    "platform": "InfyTrack"
+    "platform": "InfyTrack",
+    "practice": "/problems/rpg-monster-defeat"
   },
   {
     "id": 61,
@@ -2312,7 +2401,8 @@
     "space": "O(n)",
     "leetcode": "/problems/periodic-prefixes",
     "lcName": "InfyTrack exercise",
-    "platform": "InfyTrack"
+    "platform": "InfyTrack",
+    "practice": "/problems/periodic-prefixes"
   },
   {
     "id": 62,
@@ -2329,7 +2419,8 @@
     "space": "O(M)",
     "leetcode": "/problems/prime-factor-segments",
     "lcName": "InfyTrack exercise",
-    "platform": "InfyTrack"
+    "platform": "InfyTrack",
+    "practice": "/problems/prime-factor-segments"
   },
   {
     "id": 63,
@@ -2346,7 +2437,8 @@
     "space": "O(k)",
     "leetcode": "/problems/binary-strings-without-k-consecutive-ones",
     "lcName": "InfyTrack exercise",
-    "platform": "InfyTrack"
+    "platform": "InfyTrack",
+    "practice": "/problems/binary-strings-without-k-consecutive-ones"
   },
   {
     "id": 64,
@@ -2363,7 +2455,8 @@
     "space": "O(1)",
     "leetcode": "/problems/parity-jump-score",
     "lcName": "InfyTrack exercise",
-    "platform": "InfyTrack"
+    "platform": "InfyTrack",
+    "practice": "/problems/parity-jump-score"
   },
   {
     "id": 65,
@@ -2381,7 +2474,8 @@
     "space": "O(k+1)",
     "leetcode": "/problems/k-even-adjacent-products",
     "lcName": "InfyTrack exercise",
-    "platform": "InfyTrack"
+    "platform": "InfyTrack",
+    "practice": "/problems/k-even-adjacent-products"
   },
   {
     "id": 66,
@@ -2399,7 +2493,8 @@
     "space": "O(A)",
     "leetcode": "https://leetcode.com/problems/coin-change/",
     "lcName": "LeetCode 322: Coin Change",
-    "platform": "LeetCode"
+    "platform": "LeetCode",
+    "practice": "/problems/coin-change-fewest-coins"
   },
   {
     "id": 67,
@@ -2418,7 +2513,8 @@
     "leetcode": "https://leetcode.com/problems/edit-distance/",
     "lcName": "LeetCode 72: Edit Distance",
     "platform": "LeetCode",
-    "example": "cat → cut costs one replacement. An empty string → cat costs three insertions."
+    "example": "cat → cut costs one replacement. An empty string → cat costs three insertions.",
+    "practice": "/problems/edit-distance"
   },
   {
     "id": 68,
@@ -2437,7 +2533,8 @@
     "leetcode": "https://www.geeksforgeeks.org/problems/0-1-knapsack-problem0917/1",
     "lcName": "GeeksforGeeks: 0/1 Knapsack",
     "platform": "GeeksforGeeks",
-    "example": "Weights [2,3,4], values [4,5,7], capacity 5 → 9. Take each item at most once."
+    "example": "Weights [2,3,4], values [4,5,7], capacity 5 → 9. Take each item at most once.",
+    "practice": "/problems/0-1-knapsack-problem"
   },
   {
     "id": 69,
@@ -2456,7 +2553,8 @@
     "leetcode": "https://leetcode.com/problems/word-break/",
     "lcName": "LeetCode 139: Word Break",
     "platform": "LeetCode",
-    "example": "applepenapple with dictionary [apple,pen] → true. Dictionary entries may repeat."
+    "example": "applepenapple with dictionary [apple,pen] → true. Dictionary entries may repeat.",
+    "practice": "/problems/word-break"
   },
   {
     "id": 70,
@@ -2474,7 +2572,8 @@
     "space": "O(N)",
     "leetcode": "https://leetcode.com/problems/longest-increasing-subsequence/",
     "lcName": "LeetCode 300: LIS",
-    "platform": "LeetCode"
+    "platform": "LeetCode",
+    "practice": "/problems/longest-increasing-subsequence"
   },
   {
     "id": 71,
@@ -2492,7 +2591,8 @@
     "leetcode": "https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-search-tree/",
     "lcName": "LeetCode 235: LCA in BST",
     "platform": "LeetCode",
-    "example": "In a BST with root 6 and children 2 and 8, the lowest common ancestor of 2 and 8 is 6. Both keys exist."
+    "example": "In a BST with root 6 and children 2 and 8, the lowest common ancestor of 2 and 8 is 6. Both keys exist.",
+    "practice": "/problems/lowest-common-ancestor-of-a-bst"
   },
   {
     "id": 72,
@@ -2511,7 +2611,8 @@
     "leetcode": "https://leetcode.com/problems/binary-tree-right-side-view/",
     "lcName": "LeetCode 199: Binary Tree Right Side View",
     "platform": "LeetCode",
-    "example": "[1,2,3,null,5] in level order → [1,3,5]. A deeper left branch can still be visible."
+    "example": "[1,2,3,null,5] in level order → [1,3,5]. A deeper left branch can still be visible.",
+    "practice": "/problems/binary-tree-right-side-view"
   },
   {
     "id": 73,
@@ -2530,7 +2631,8 @@
     "leetcode": "https://leetcode.com/problems/partition-equal-subset-sum/",
     "lcName": "LeetCode 416: Partition Equal Subset Sum",
     "platform": "LeetCode",
-    "example": "[1,5,11,5] → true. Isolate 11 and group the other three positive numbers."
+    "example": "[1,5,11,5] → true. Isolate 11 and group the other three positive numbers.",
+    "practice": "/problems/partition-equal-subset-sum"
   },
   {
     "id": 74,
@@ -2549,7 +2651,8 @@
     "leetcode": "https://leetcode.com/problems/decode-ways/",
     "lcName": "LeetCode 91: Decode Ways",
     "platform": "LeetCode",
-    "example": "226 → 3 using 2-2-6, 22-6 or 2-26. Map 1 through 26 to A through Z. Zero cannot stand alone."
+    "example": "226 → 3 using 2-2-6, 22-6 or 2-26. Map 1 through 26 to A through Z. Zero cannot stand alone.",
+    "practice": "/problems/decode-ways"
   },
   {
     "id": 75,
@@ -2567,7 +2670,8 @@
     "leetcode": "https://leetcode.com/problems/unique-paths/",
     "lcName": "LeetCode 62: Unique Paths",
     "platform": "LeetCode",
-    "example": "A 2 × 3 grid gives 3 paths. Only right and down steps are allowed."
+    "example": "A 2 × 3 grid gives 3 paths. Only right and down steps are allowed.",
+    "practice": "/problems/unique-paths"
   },
   {
     "id": 76,
@@ -2585,7 +2689,8 @@
     "leetcode": "https://leetcode.com/problems/n-queens/",
     "lcName": "LeetCode 51: N-Queens",
     "platform": "LeetCode",
-    "example": "n=4 has two solutions. One places queens in columns 2,4,1,3 using one-based rows."
+    "example": "n=4 has two solutions. One places queens in columns 2,4,1,3 using one-based rows.",
+    "practice": "/problems/n-queens-problem"
   },
   {
     "id": 77,
@@ -2603,7 +2708,8 @@
     "leetcode": "https://leetcode.com/problems/median-of-two-sorted-arrays/",
     "lcName": "LeetCode 4: Median of Two Sorted Arrays",
     "platform": "LeetCode",
-    "example": "[1,3] and [2,4] → 2.5. At least one array must contain a value."
+    "example": "[1,3] and [2,4] → 2.5. At least one array must contain a value.",
+    "practice": "/problems/median-of-two-sorted-arrays"
   },
   {
     "id": 78,
@@ -2621,7 +2727,8 @@
     "leetcode": "https://leetcode.com/problems/minimum-window-substring/",
     "lcName": "LeetCode 76: Minimum Window Substring",
     "platform": "LeetCode",
-    "example": "ADOBECODEBANC and ABC → BANC. Match repeated target characters with their full multiplicity."
+    "example": "ADOBECODEBANC and ABC → BANC. Match repeated target characters with their full multiplicity.",
+    "practice": "/problems/minimum-window-substring"
   },
   {
     "id": 79,
@@ -2639,7 +2746,8 @@
     "leetcode": "https://leetcode.com/problems/maximal-rectangle/",
     "lcName": "LeetCode 85: Maximal Rectangle",
     "platform": "LeetCode",
-    "example": "[[1,0,1],[1,1,1]] → area 3. Use the full bottom row."
+    "example": "[[1,0,1],[1,1,1]] → area 3. Use the full bottom row.",
+    "practice": "/problems/maximal-rectangle"
   },
   {
     "id": 80,
@@ -2657,7 +2765,8 @@
     "leetcode": "https://leetcode.com/problems/longest-valid-parentheses/",
     "lcName": "LeetCode 32: Longest Valid Parentheses",
     "platform": "LeetCode",
-    "example": ")()()) → 4 from ()(). Only contiguous characters count."
+    "example": ")()()) → 4 from ()(). Only contiguous characters count.",
+    "practice": "/problems/longest-valid-parentheses"
   },
   {
     "id": 81,
@@ -2675,7 +2784,8 @@
     "leetcode": "https://leetcode.com/problems/word-ladder-ii/",
     "lcName": "LeetCode 126: Word Ladder II",
     "platform": "LeetCode",
-    "example": "hit to cog with [hot,dot,dog,lot,log,cog] → hit-hot-dot-dog-cog and hit-hot-lot-log-cog. Change one letter per step and require every new word in the list."
+    "example": "hit to cog with [hot,dot,dog,lot,log,cog] → hit-hot-dot-dog-cog and hit-hot-lot-log-cog. Change one letter per step and require every new word in the list.",
+    "practice": "/problems/word-ladder-ii"
   },
   {
     "id": 82,
@@ -2693,7 +2803,8 @@
     "leetcode": "https://leetcode.com/problems/palindrome-partitioning-ii/",
     "lcName": "LeetCode 132: Palindrome Partitioning II",
     "platform": "LeetCode",
-    "example": "aab → 1 because aa and b are both palindromes. A palindrome needs no cuts."
+    "example": "aab → 1 because aa and b are both palindromes. A palindrome needs no cuts.",
+    "practice": "/problems/palindrome-partitioning-ii-min-cuts"
   },
   {
     "id": 83,
@@ -2711,7 +2822,8 @@
     "leetcode": "https://leetcode.com/problems/trapping-rain-water/",
     "lcName": "LeetCode 42: Trapping Rain Water",
     "platform": "LeetCode",
-    "example": "[3,0,2,0,4] → 7 units. The inner positions hold 3,1,3 units."
+    "example": "[3,0,2,0,4] → 7 units. The inner positions hold 3,1,3 units.",
+    "practice": "/problems/trapping-rain-water"
   },
   {
     "id": 84,
@@ -2728,7 +2840,8 @@
     "space": "O(1)",
     "leetcode": "https://leetcode.com/problems/split-array-largest-sum/",
     "lcName": "LeetCode 410: Split Array Largest Sum",
-    "platform": "LeetCode"
+    "platform": "LeetCode",
+    "practice": "/problems/split-array-largest-sum"
   },
   {
     "id": 85,
@@ -2746,7 +2859,8 @@
     "leetcode": "https://leetcode.com/problems/reverse-nodes-in-k-group/",
     "lcName": "LeetCode 25: Reverse Nodes in k-Group",
     "platform": "LeetCode",
-    "example": "1 → 2 → 3 → 4 → 5 with k=2 becomes 2 → 1 → 4 → 3 → 5. Keep an incomplete last block unchanged."
+    "example": "1 → 2 → 3 → 4 → 5 with k=2 becomes 2 → 1 → 4 → 3 → 5. Keep an incomplete last block unchanged.",
+    "practice": "/problems/reverse-nodes-in-k-group"
   },
   {
     "id": 86,
@@ -2763,7 +2877,8 @@
     "space": "O(N)",
     "leetcode": "https://leetcode.com/problems/maximum-profit-in-job-scheduling/",
     "lcName": "LeetCode 1235: Max Profit Job Scheduling",
-    "platform": "LeetCode"
+    "platform": "LeetCode",
+    "practice": "/problems/maximum-profit-in-job-scheduling"
   },
   {
     "id": 87,
@@ -2781,7 +2896,8 @@
     "leetcode": "https://leetcode.com/problems/minimum-number-of-removals-to-make-mountain-array/",
     "lcName": "LeetCode 1671: Min Removals for Mountain Array",
     "platform": "LeetCode",
-    "example": "[1,3,2,4] → 1 by removing 4. Require a strict rise and fall, both nonempty."
+    "example": "[1,3,2,4] → 1 by removing 4. Require a strict rise and fall, both nonempty.",
+    "practice": "/problems/mountain-array-transformation-minimum-removals"
   },
   {
     "id": 88,
@@ -2799,7 +2915,8 @@
     "leetcode": "https://leetcode.com/problems/minimum-insertion-steps-to-make-a-string-palindrome/",
     "lcName": "LeetCode 1312: Min Insertions Palindrome",
     "platform": "LeetCode",
-    "example": "abc → 2 by inserting b and a to form abcba. Characters may be inserted anywhere."
+    "example": "abc → 2 by inserting b and a to form abcba. Characters may be inserted anywhere.",
+    "practice": "/problems/minimum-insertions-to-make-string-palindrome"
   },
   {
     "id": 89,
@@ -2816,7 +2933,8 @@
     "space": "O(n)",
     "leetcode": "/problems/bitwise-increasing-subsequence",
     "lcName": "InfyTrack exercise",
-    "platform": "InfyTrack"
+    "platform": "InfyTrack",
+    "practice": "/problems/bitwise-increasing-subsequence"
   },
   {
     "id": 90,
@@ -2833,7 +2951,8 @@
     "space": "O(n)",
     "leetcode": "/problems/minimum-inversions-via-xor",
     "lcName": "InfyTrack exercise",
-    "platform": "InfyTrack"
+    "platform": "InfyTrack",
+    "practice": "/problems/minimum-inversions-via-xor"
   },
   {
     "id": 91,
@@ -2850,7 +2969,8 @@
     "space": "O(n)",
     "leetcode": "/problems/binary-swaps-and-bit-flips",
     "lcName": "InfyTrack exercise",
-    "platform": "InfyTrack"
+    "platform": "InfyTrack",
+    "practice": "/problems/binary-swaps-and-bit-flips"
   },
   {
     "id": 92,
@@ -2867,7 +2987,8 @@
     "space": "O(n)",
     "leetcode": "/problems/road-terrain-transformation",
     "lcName": "InfyTrack exercise",
-    "platform": "InfyTrack"
+    "platform": "InfyTrack",
+    "practice": "/problems/road-terrain-transformation"
   },
   {
     "id": 93,
@@ -2884,7 +3005,8 @@
     "space": "O(n+m)",
     "leetcode": "/problems/heroes-vs-villains",
     "lcName": "InfyTrack exercise",
-    "platform": "InfyTrack"
+    "platform": "InfyTrack",
+    "practice": "/problems/heroes-vs-villains"
   },
   {
     "id": 94,
@@ -2901,7 +3023,8 @@
     "space": "O(n)",
     "leetcode": "/problems/minimum-cost-k-partition",
     "lcName": "InfyTrack exercise",
-    "platform": "InfyTrack"
+    "platform": "InfyTrack",
+    "practice": "/problems/minimum-cost-k-partition"
   },
   {
     "id": 95,
@@ -2918,7 +3041,8 @@
     "space": "O(n)",
     "leetcode": "/problems/minimum-bitwise-or-sum",
     "lcName": "InfyTrack exercise",
-    "platform": "InfyTrack"
+    "platform": "InfyTrack",
+    "practice": "/problems/minimum-bitwise-or-sum"
   },
   {
     "id": 96,
@@ -2935,7 +3059,8 @@
     "space": "O(n)",
     "leetcode": "/problems/prime-component-sizes",
     "lcName": "InfyTrack exercise",
-    "platform": "InfyTrack"
+    "platform": "InfyTrack",
+    "practice": "/problems/prime-component-sizes"
   },
   {
     "id": 97,
@@ -2952,7 +3077,8 @@
     "space": "O(n²)",
     "leetcode": "/problems/nondecreasing-mex-partitions",
     "lcName": "InfyTrack exercise",
-    "platform": "InfyTrack"
+    "platform": "InfyTrack",
+    "practice": "/problems/nondecreasing-mex-partitions"
   },
   {
     "id": 98,
@@ -2969,7 +3095,8 @@
     "space": "O(m)",
     "leetcode": "/problems/alternating-gcd-and-lcm",
     "lcName": "InfyTrack exercise",
-    "platform": "InfyTrack"
+    "platform": "InfyTrack",
+    "practice": "/problems/alternating-gcd-and-lcm"
   },
   {
     "id": 99,
@@ -2986,7 +3113,8 @@
     "space": "O(n)",
     "leetcode": "/problems/dynamic-cyclic-graph-paths",
     "lcName": "InfyTrack exercise",
-    "platform": "InfyTrack"
+    "platform": "InfyTrack",
+    "practice": "/problems/dynamic-cyclic-graph-paths"
   },
   {
     "id": 100,
@@ -3004,7 +3132,8 @@
     "leetcode": "https://leetcode.com/problems/lfu-cache/",
     "lcName": "LeetCode 460: LFU Cache",
     "platform": "LeetCode",
-    "example": "Capacity 2. Insert A and B, read A twice, insert C. Evict B. Break frequency ties by least recent use."
+    "example": "Capacity 2. Insert A and B, read A twice, insert C. Evict B. Break frequency ties by least recent use.",
+    "practice": "/problems/lfu-least-frequently-used-cache-implementation"
   },
   {
     "id": 101,
@@ -3022,7 +3151,8 @@
     "leetcode": "https://www.geeksforgeeks.org/problems/alien-dictionary/1",
     "lcName": "GeeksforGeeks: Alien Dictionary",
     "platform": "GeeksforGeeks",
-    "example": "[ba,bc,ac] implies a before c and b before a, so bac is valid. Reject cycles and a longer word before its exact prefix."
+    "example": "[ba,bc,ac] implies a before c and b before a, so bac is valid. Reject cycles and a longer word before its exact prefix.",
+    "practice": "/problems/alien-dictionary-topological-sort-in-directed-graph"
   },
   {
     "id": 102,
@@ -3040,7 +3170,8 @@
     "leetcode": "https://leetcode.com/problems/merge-k-sorted-lists/",
     "lcName": "LeetCode 23: Merge k Sorted Lists",
     "platform": "LeetCode",
-    "example": "[1,4], [2,3] and [] → [1,2,3,4]. Include every duplicate node."
+    "example": "[1,4], [2,3] and [] → [1,2,3,4]. Include every duplicate node.",
+    "practice": "/problems/merge-k-sorted-lists"
   },
   {
     "id": 103,
@@ -3058,7 +3189,8 @@
     "leetcode": "https://leetcode.com/problems/serialize-and-deserialize-binary-tree/",
     "lcName": "LeetCode 297: Serialize/Deserialize Binary Tree",
     "platform": "LeetCode",
-    "example": "Root 1 with only a right child 2 can be encoded as 1,#,2,#,# in preorder. Verify reconstruction preserves missing children."
+    "example": "Root 1 with only a right child 2 can be encoded as 1,#,2,#,# in preorder. Verify reconstruction preserves missing children.",
+    "practice": "/problems/serialize-and-deserialize-binary-tree"
   },
   {
     "id": 104,
@@ -3075,7 +3207,8 @@
     "space": "O(K)",
     "leetcode": "https://leetcode.com/problems/sliding-window-maximum/",
     "lcName": "LeetCode 239: Sliding Window Maximum",
-    "platform": "LeetCode"
+    "platform": "LeetCode",
+    "practice": "/problems/sliding-window-maximum"
   },
   {
     "id": 105,
@@ -3092,7 +3225,8 @@
     "space": "O(M × N × (K+1))",
     "leetcode": "https://leetcode.com/problems/shortest-path-in-a-grid-with-obstacles-elimination/",
     "lcName": "LeetCode 1293: Shortest Path with Obstacles",
-    "platform": "LeetCode"
+    "platform": "LeetCode",
+    "practice": "/problems/shortest-path-in-grid-with-obstacles-elimination"
   }
 ];
         // end bank
@@ -3196,7 +3330,7 @@
                             <span class="text-xs font-extrabold text-slate-400">#${q.id}</span>
                             <span class="text-[10px] font-bold px-2 py-0.5 rounded-full border ${diffBadgeClass}">${q.difficulty}</span>
                         </div>
-                        <h4 class="font-bold text-slate-900 text-sm group-hover:text-blue-600 transition line-clamp-2 mb-1">${q.title}</h4>
+                        <h4 class="font-bold text-slate-900 text-sm group-hover:text-blue-600 transition line-clamp-2 mb-1"><a href="${q.practice}">${q.title}</a></h4>
                         <p class="text-[11px] text-slate-500 mb-3">${q.topic}</p>
                         <p class="text-xs text-slate-600 line-clamp-2 mb-3 leading-relaxed">${q.desc}</p>
                     </div>
@@ -3237,7 +3371,7 @@
             if (barFill) barFill.style.width = `${percent}%`;
 
             // Sync with Firestore
-            if (db && currentRegNo) {
+            if (db && currentRegNo && currentCandidateProfile) {
                 db.collection('candidates').doc(currentRegNo).set({
                     solvedQuestions: Array.from(solvedSet),
                     lastActive: new Date().toISOString()
@@ -3507,6 +3641,8 @@
             const normalizedReg = regNumber.trim().toUpperCase();
             if (!normalizedReg || normalizedReg.length !== 10) return false;
 
+            sessionStorage.removeItem('infyGuest');
+            solvedSet.clear();
             currentRegNo = normalizedReg;
             localStorage.setItem('infosys_reg_no', currentRegNo);
 
@@ -3568,6 +3704,16 @@
             }
         }
 
+        function studyAsGuest() {
+            sessionStorage.setItem('infyGuest','1');
+            solvedSet = new Set(questionsData.filter(q => localStorage.getItem('infy:v2:solve'+q.id)).map(q=>q.id));
+            updateProgressMetrics();
+            renderQuestions();
+            hideAuthModal();
+        }
+        window.addEventListener('pageshow', () => {
+            if (!currentRegNo && sessionStorage.getItem('infyGuest') && location.pathname === '/') studyAsGuest();
+        });
         function showAuthModal() {
             document.getElementById('authModal').classList.remove('hidden');
             document.getElementById('latestUpdatesCard').classList.add('hidden');
@@ -3838,6 +3984,11 @@
         function initTopicChart() {
             const canvas = document.getElementById('topicChart');
             if (!canvas) return;
+            if (typeof Chart === 'undefined') {
+                canvas.parentElement.style.height = 'auto';
+                canvas.parentElement.innerHTML = '<a class="text-blue-700" href="/coding-problems">Browse problems by topic →</a>';
+                return;
+            }
             const ctx = canvas.getContext('2d');
             const topicsList = [
                 'Arrays & Hashing',
@@ -3962,6 +4113,7 @@
             } else {
                 solvedSet.add(id);
             }
+            if (!currentRegNo) localStorage.setItem('infy:v2:solve'+id,solvedSet.has(id)?'1':'');
             updateProgressMetrics();
             renderQuestions();
             if (currentActiveModalId === id) {
@@ -4828,6 +4980,8 @@
 
             if (currentRegNo) {
                 await loadCandidateProfile(currentRegNo, false);
+            } else if (location.pathname === '/' && (sessionStorage.getItem('infyGuest') || location.hash)) {
+                studyAsGuest();
             } else {
                 showAuthModal();
             }
